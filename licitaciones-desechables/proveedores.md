@@ -1,0 +1,84 @@
+# Proveedores de desechables de papel, cartón, madera y bagazo
+
+Revisado el 15-dic-2026 en el sitio de cada proveedor. CSV con las mismas columnas: `proveedores.csv`.
+
+**Cómo leer la tabla**
+- Solo hay correos que aparecen en el sitio del proveedor. Si la celda dice "—", no encontré correo y no lo inventé.
+- "Inferido" marca lo que deduje sin confirmarlo en su sitio (ciudad, si fabrica, etc.).
+- "Tienda online (precio no revisado)" quiere decir que venden con precio en la web, pero no anoté el precio.
+- Precios de ejemplo tal como salen en la web, sin confirmar con el proveedor. Antes de cotizar al Estado hay que pedir precio neto por escrito.
+- No incluí a CEA, Europack, Distribuidor Mayorista, Plásticos Mary ni Comprasaqui (ya los tenías).
+
+## A quién contactar primero
+
+1. **Vanni** (fabricante, San Bernardo): hace cartón, kraft, polipapel y madera, y tiene sucursales propias en **Rancagua** (sucursalrancagua@vannichile.cl) y **Valparaíso** (sucursalvalparaiso@vannichile.cl). Eso abarata el flete a la Quinta y la Sexta.
+2. **Darnel Chile**: multinacional que publica precios (cuchara de madera ×1.000 a $26.200, unos $26 c/u). Sirve de referencia para negociar cubiertos con los demás.
+3. **Packout Santiago + Packout Viña**: precios por tramo a la vista (set de cubiertos de madera $109,5 + IVA desde 250, plato de bagazo ×1.000 $50.980) y un WhatsApp solo para mayoristas en Viña.
+4. **Alfaflex** (fábrica en Puente Alto): servilletas, papel higiénico y toallas directo de fábrica, que es lo que más compran hospitales y jardines.
+5. **Green Heart Solutions** (Quilicura): envases compostables certificados según la ley PUSU, por si una compra pide certificado.
+6. **AlmaPack**: mínimo bajo ($40.000), precios mayoristas publicados y factura. Buen proveedor de respaldo para pedidos chicos.
+
+## Tabla
+
+| # | Nombre | Ciudad | Qué vende | Tipo | Precios | Mínimo | Correo ventas | Teléfono / WhatsApp | Sitio | Nota |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Vanni (Vanni Packaging / Vanni Chile) | San Bernardo (RM); sucursales Rancagua y Valparaíso | Envases de cartulina y cartón, kraft, vasos polipapel, platos de cartón, cubiertos de madera, biodegradables | Fabricante | Cotiza / catálogo | No lo dice | vanni@vanni.cl; ventas@vannichile.cl; sucursalrancagua@vannichile.cl; sucursalvalparaiso@vannichile.cl | [teléfono omitido]; WA [teléfono omitido]; Rancagua 72 223 1972; Valparaíso [teléfono omitido] | vanni.cl / vannichile.cl | Fábrica en Camino La Vara 03800 San Bernardo. Sucursal Rancagua: Santa María 90. Valparaíso: Uruguay 110. |
+| 2 | Darnel Chile | Santiago (RM) | Cubiertos de madera, vasos, platos y envases desechables | Fabricante (multinacional; si fabrica en Chile no está verificado) | Sí: cuchara madera 16 cm x1.000 a $26.200 (IVA no verificado) | No lo dice | ventaschile@darnelgroup.com | [teléfono omitido]; WA [teléfono omitido] | clshop.darnelgroup.com | — |
+| 3 | Packout Santiago | Santiago (RM) | Cubiertos de madera, platos de bagazo, envases kraft y papel, revolvedores | Mayorista / distribuidor | Sí, por tramo (ej. set cubiertos madera $109,5+IVA c/u desde 250) | Tramos desde 50 u | ventas@packout.cl | [teléfono omitido] (WA) | packout.cl | — |
+| 4 | Packout Viña del Mar | Viña del Mar (V) | Igual que Packout Santiago; ofertas mayoristas | Mayorista / distribuidor (franquicia) | Sí (ej. plato bagazo x1.000 $50.980) | No lo dice | ventasvinadelmar@packout.cl | WA mayoristas [teléfono omitido] | packoutvinadelmar.cl | Camino Lajarilla 744, bodega 2. Útil para despachar a la Quinta. |
+| 5 | AlmaPack | Santiago (RM) | Envases y empaques, servilletas, +800 productos | Mayorista | Sí, precios mayoristas publicados | Compra mínima $40.000; despacho gratis Stgo desde $100.000 | ventas@almapack.cl | 22 385 3302; WA [teléfono omitido]; WA [teléfono omitido] | almapack.cl | Dice factura disponible. |
+| 6 | Esquina Blanca SpA | Maipú (RM) | Artículos descartables, envases para alimentos | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventas@esquinablanca.cl | [teléfono omitido]; [teléfono omitido] (WA) | esquinablanca.cl | Av. Esquina Blanca 1087, Maipú (según su Instagram). |
+| 7 | Back2Bio | Santiago (RM) | Envases biodegradables, cartón y kraft para alimentos | Distribuidora | Tienda online (precio no revisado) | No lo dice | contacto@back2bio.cl | [teléfono omitido] (WA) | back2bio.cl | Despacho gratis 24 h en Santiago urbano. |
+| 8 | DPS Chile | Colina (RM, según directorio Mercantil; inferido) | Contenedores de cartón y papel, línea Natural Pack, bombillas | Distribuidora | Tienda online (precio no revisado) | Despacho gratis sobre $60.000 + IVA | ventas@dpschile.cl | WA [teléfono omitido] | dpschile.cl | Mercantil lista sucursal en Viña del Mar y Rancagua (inferido de directorio, no confirmado en su sitio). |
+| 9 | Frutaplas | El Bosque (RM) | Envases desechables, línea biodegradables | Distribuidora con venta mayorista a empresas | Tienda online (precio no revisado) | No lo dice | contacto@frutaplas.cl | [teléfono omitido]; WA [teléfono omitido] | frutaplas.cl | Av. Lo Espejo 0450, El Bosque. |
+| 10 | Ecopraha | Santiago (RM) | Envases desechables al por mayor | Mayorista | Tienda online (precio no revisado) | No lo dice | contacto@ecopraha.cl | 22 957 9027; WA [teléfono omitido] | ecopraha.cl | — |
+| 11 | 180 Compostable | Santiago (inferido) | Envases y productos 100% compostables | Distribuidora / importador (inferido) | Cotiza según consumo mensual | No lo dice | contacto@180compostable.cl | — | 180compostable.cl | Sin teléfono visible en el sitio. |
+| 12 | Green to Green | Santiago (inferido) | Envases biodegradables | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventas@greentogreen.cl | [teléfono omitido] (WA); [teléfono omitido] | greentogreen.cl | — |
+| 13 | Beeco | Santiago (inferido) | Envases compostables y biodegradables | Distribuidora con venta mayorista | Tienda online (precio no revisado) | No lo dice | contacto@beecochile.com | WA [teléfono omitido] | beecochile.com | Tiene sección Venta Mayorista. |
+| 14 | Pasbolim | Santiago (inferido) | Insumos para empresas, cubiertos, envases food service | Distribuidora | Tienda online (precio no revisado) | Tiene venta por mayor | ventas@pasbolim.cl | WA [teléfono omitido] | pasbolim.cl | — |
+| 15 | Yute Natural Chile (Foodpack Chile) | Las Condes (RM) | Packaging ecológico, tenedor de madera por mayor, envases para alimentos | Distribuidora | Tienda online (precio no revisado) | No lo dice | — | — | yute.cl | No encontré correo ni teléfono en la portada: usar su formulario de presupuesto. |
+| 16 | Comercializadora Ulloa (Ulloa SpA) | Santiago (inferido) | Cubiertos de madera x1.000 | Mayorista | Sí (cuchara sopera madera x1.000 $35.000 + IVA) | No lo dice | info@comercializadoraulloa.cl | WA [teléfono omitido]; [teléfono omitido] | ulloaspa.cl / comercializadoraulloa.cl | — |
+| 17 | Vicalpack | Santiago (RM) | Cubiertos de madera (cuchillo + tenedor) x1.000 | Mayorista | Sí ($49.000 por 1.000 pares) | Despacho gratis RM sobre $150.000 | — | WA [teléfono omitido] | vicalpack.cl | Sin correo visible: solo WhatsApp. |
+| 18 | Mozzen | Peñalolén (RM) | Vasos polipapel, revolvedores de madera x1.000, delivery packaging | Distribuidora con sección mayorista | Sí (revolvedor madera x1.000 desde $3.190) | No lo dice | ventas@mozzen.cl | WA [teléfono omitido] | mozzen.cl | Av. Las Parcelas 7950, Peñalolén. |
+| 19 | BioPack Chile | Santiago (inferido) | Envases desechables por mayor para negocios | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventas@biopackchile.com | WA [teléfono omitido] | biopackchile.com | — |
+| 20 | Insumitus | Santiago (inferido) | Platos de cartón, revolvedores de madera x1.000, envases | Distribuidora e importadora | Sí (plato cartón N°2 x100 $2.800) | No lo dice | [correo omitido] | WA [teléfono omitido] | insumitus.cl | El correo es gmail pero aparece en su propio sitio. |
+| 21 | GreenCup | Santiago (RM) | Vasos de polipapel y biocompostables | Fabricante (dice fabricación nacional) | Cotiza | No lo dice | contacto@greencup.cl | WA [teléfono omitido] | greencup.cl | — |
+| 22 | BO Packaging | Quilicura (RM) | Vasos de papel y envases food service, envases flexibles | Fabricante (inferido por su sitio) | Cotiza | No lo dice | boflexibles@bo.cl | — | bo.cl | El correo es del área flexibles; preguntar por food service. Av. Américo Vespucio 1470, Quilicura. |
+| 23 | FoodPack | Quilicura (RM) | Envases, bombillas, revolvedores, palillos | Importador (dice trabajar con 60 fábricas) | Cotiza | No lo dice | ventas@foodpack.cl | [teléfono omitido] | foodpack.cl | Av. Lautaro 365, Quilicura. |
+| 24 | CoinPack | Santiago (inferido) | Bombillas y revolvedores, envases | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventas@coinpack.cl | WA [teléfono omitido] | coinpack.cl | — |
+| 25 | OmniPack | Santiago (inferido) | Platos y bandejas de cartón, vajilla desechable | Distribuidora | Tienda online (precio no revisado) | No lo dice | — | — | omnipack.cl | No encontré correo ni teléfono en el sitio. |
+| 26 | De Gaune (Plásticos Gaune) | Santiago (inferido) | Potes y contenedores, bolsas y packaging | Distribuidora con canal mayorista B2B | Tienda online (precio no revisado) | No lo dice | — | WA [teléfono omitido] | degaune.cl | Revisar qué parte es papel/cartón: mucho es plástico. |
+| 27 | Green Goods | Santiago (inferido) | Envases de cartón kraft o bambú | Distribuidora | Tienda online (precio no revisado) | Tiene ventas por mayor | contacto@greengoods.cl | [teléfono omitido] (WA) | greengoods.cl | — |
+| 28 | Comercial MYS | Santiago (inferido) | Contenedores kraft y cartulina | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventas@comercialmys.cl | [teléfono omitido]; [teléfono omitido] | comercialmys.cl | — |
+| 29 | Distribuidora CHM | Santiago (inferido) | Contenedores de alimento | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventas@chmspa.cl | [teléfono omitido] | chmspa.cl | — |
+| 30 | Plan B | Lo Barnechea (RM) | Envases fast food y pastelería, bagazo | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventaonline@planbmp.cl | [teléfono omitido]; WA [teléfono omitido] | planbmp.cl | Av. Padre Alfredo Arteaga 1949, local 4. |
+| 31 | G&G Envases | La Cisterna (RM) | Envases desechables, insumos sushi y repostería | Distribuidora | Tienda online (precio no revisado) | Descuentos especiales por mayor | info@gygenvases.cl | WA [teléfono omitido] | gygenvases.cl | Gran Avenida 6844, La Cisterna (zona San Miguel). |
+| 32 | Green Heart Solutions | Quilicura (RM) | Envases compostables certificados (ley PUSU) | Fabricante según directorio elempaque.com (inferido) | Cotiza | No lo dice | contacto@ghsolut.com | — | ghsolut.cl | Showroom Caupolicán 9400, bodega 12, Quilicura. Útil si piden certificado de compostable. |
+| 33 | World Pack | Quilicura (RM) | Envases para alimentos, contenedores y cajas | Distribuidora | Tienda online (precio no revisado) | No lo dice | contacto@worldpack.cl | [teléfono omitido] | worldpack.cl | — |
+| 34 | Endopack Chile | No lo dice | Cajas y bolsas kraft | Mayorista | Tienda online (precio no revisado) | Desde 50 u por producto | — | WA [teléfono omitido] | endopackchile.cl | Sin correo visible. |
+| 35 | Envases Ecológicos | No lo dice | Envases ecológicos | Distribuidora | Tienda online (precio no revisado) | No lo dice | — | WA [teléfono omitido] | envasesecologicos.cl | Sin correo visible. |
+| 36 | Envases Bio | No lo dice | Bowls kraft biodegradables y compostables | Distribuidora | Cotiza (mayorista por formulario) | No lo dice | — | — | envasesbio.cl | Sin correo ni teléfono visibles: solo formulario. |
+| 37 | Bear | No lo dice | Envases biodegradables | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventas@bear.cl | [teléfono omitido]; WA [teléfono omitido] | bear.cl | — |
+| 38 | Plásticos Ángel | Valparaíso (según su Instagram, inferido) | Desechables, envases, bolsas, cotillón | Distribuidora | Tienda online (precio no revisado) | No lo dice | cotizaciones@plasticosangel.cl | WA [teléfono omitido] | plasticosangel.cl | Verificar cuánto tiene en papel/madera: el nombre sugiere plástico. |
+| 39 | Junaplas | San Miguel (RM) | Desechables y envases | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventas@junaplas.cl | [teléfono omitido] (WA); [teléfono omitido] | junaplasweb.com | Av. Lo Ovalle 611 y Gran Avenida 5838. Verificar línea papel/madera: mayormente plástico. |
+| 40 | Comercial Santa Juana | Barrio Meiggs, Santiago | Desechables, plásticos y embalaje, detalle y por mayor | Mayorista | No lo vi | No lo dice | — | WA [teléfono omitido] | comercialsantajuana.com | Mayormente plástico; menciona cartón. Sin correo visible. |
+| 41 | Comercializadora Asiel (Todo Desechables) | Santiago (inferido) | Desechables por mayor y detalle, platos de cartón | Distribuidora | Tienda online (precio no revisado) | No lo dice | — | [teléfono omitido]; [teléfono omitido]; WA [teléfono omitido] | tododesechables.cl | Sin correo visible; mayormente plástico. |
+| 42 | Alfaflex | Puente Alto (RM) | Servilletas y papel tissue institucional (higiénico, toallas) | Fabricante (fábrica y sala de ventas) | Cotiza | No lo dice | ventas@alfaflex.cl | WA [teléfono omitido]; [teléfono omitido]; [teléfono omitido] | alfaflex.cl | Av. San Pedro 676, Puente Alto. |
+| 43 | Elite Professional (Softys) | Santiago (RM) | Papel higiénico, toallas, servilletas institucionales | Fabricante (Softys/CMPC; inferido) | Tienda online (precio no revisado) | Tiene compras por mayor | — | [teléfono omitido] | eliteprofessional.cl | Sin correo de ventas visible: tiene formulario 'Soy distribuidor o mayorista'. |
+| 44 | Papel al por mayor | Santiago (inferido) | Servilletas, papel higiénico, toallas | Mayorista | Tienda online (precio no revisado) | Compra mínima $100.000 | — | [teléfono omitido] | papelalpormayor.cl | Sin correo visible. |
+| 45 | Copreser | La Reina (RM) | Toalla interfoliada, servilletas, artículos de aseo | Fabrica y distribuye (según su sitio) | Catálogo (precio no revisado) | No lo dice | contacto@copreser.cl | [teléfono omitido]; WA [teléfono omitido] | copreser.cl | Av. Alcalde Fernando Castillo Velasco 8557. |
+| 46 | Comcer | Cerrillos (RM) | Servilletas para restaurantes y casinos, aseo ecoamigable | Distribuidora | Tienda online (precio no revisado) | No lo dice | pedidos@comcer.cl | [teléfono omitido]; WA [teléfono omitido] | comcer.cl | Av. Pedro Aguirre Cerda 4375. |
+| 47 | Dipisa | Pudahuel (RM); Hualpén | Papeles industriales, servilletas, marcas propias (Ovella) | Distribuidora con marcas propias | Cotiza | No lo dice | contacto@dipisa.cl | [teléfono omitido]; WA [teléfono omitido] | dipisa.cl | Av. Américo Vespucio 2100, Pudahuel. |
+| 48 | RGC Distribución | Santiago (inferido) | Aseo, servilletas, papel | Distribuidora | Tienda online (precio no revisado) | Descuentos por mínimo de unidades | ventas@rgc.cl | WA [teléfono omitido] | rgc.cl | — |
+| 49 | Dipy | Santiago (inferido) | Toalla interfoliada y papeles | Distribuidora | Tienda online (precio no revisado) | No lo dice | ventasweb@dipy.cl | WA [teléfono omitido] | dipy.cl | — |
+| 50 | Comaac | Santiago (RM) | Papeles institucionales, aseo y oficina | Distribuidora con zona mayorista | Tienda online (precio no revisado) | No lo dice | contacto@comaac.cl | [teléfono omitido]; WA [teléfono omitido] | comaac.cl | — |
+| 51 | Central Mayorista | Varias (RM y regiones) | Papeles, servilletas, abarrotes | Mayorista (solo comerciantes inscritos) | Tienda online (precio no revisado) | Requiere inscripción como comerciante | — | 600 6600 777 | centralmayorista.cl | Necesita inicio de actividades para comprar. |
+
+## Descartados o por revisar
+
+- **PlasVal** (plasval.cl): solo fabrica envases y botellas plásticas. Descartado.
+- **Kypco** (kypco.cl): Google lo muestra como fabricante de vasos de polipapel, pero el sitio estaba caído (error 503) el 15-dic. Reintentar.
+- Sin sitio web, solo Instagram o Facebook. No anoté contactos: **mundopack.cl** y **La Araucana** (bolsas y cajas kraft), ambos en Rancagua, **Distribuidora Walter** (Rancagua), **Megaplastic** (Viña) y **Plásticos Wegner**.
+- Aparecen en el directorio Mercantil, pero no los revisé: **International Paper Food Service** (Graneros, VI región; podría ser fabricante de vasos de papel), **Disiplas** (Quinta Normal), **Ofipack** (Lo Prado), **Imexpac** (Ñuñoa), **Idex** (Providencia), **Comercial Casino** (Viña del Mar).
+- Imprimen envases de cartulina a pedido, con mínimos altos. Sirven solo si un día piden marca propia: **Bratesco**, **Elefont** (desde 500 u) y **SJ Packaging**.
+- Para ver precios al por mayor necesitan inicio de actividades: **Central Mayorista**.

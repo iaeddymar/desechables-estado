@@ -1,0 +1,73 @@
+{
+  "_nota": "config_nicho_menaje_cocina: mismo formato que scripts/categorias.json del agente de desechables (descartar, contexto, categorias). Para usarlo, apuntar el radar a este archivo. Generado por research/ con datos de Compra Ágil sep-nov 2026; palabras a afinar tras la primera semana.",
+  "nicho": "menaje_cocina",
+  "nombre": "Menaje y utensilios de cocina institucional",
+  "regiones_por_defecto": [
+    13,
+    5,
+    6,
+    7
+  ],
+  "compradores_objetivo": "Casinos de hospitales, salas cuna, jardines (JUNJI/VTF), DAEM y SLEP",
+  "codigos_onu": [
+    "52151704",
+    "52152102",
+    "52152101",
+    "52152006",
+    "52151617",
+    "52152010"
+  ],
+  "rango_monto_clp": [
+    100000,
+    2500000
+  ],
+  "descartar": [
+    "servicios? de",
+    "arriendo",
+    "mantencion",
+    "reparacion",
+    "instalacion",
+    "construccion",
+    "\\bobras?\\b",
+    "capacitacion",
+    "transporte",
+    "traslado",
+    "pasajes",
+    "entradas",
+    "alimentos",
+    "colaciones",
+    "medicamento",
+    "farmac",
+    "quirurg",
+    "laboratorio",
+    "computador",
+    "software",
+    "vehicul",
+    "desechables?",
+    "jarro graduado",
+    "fuentes? de (poder|alimentacion|energia)"
+  ],
+  "contexto": [],
+  "categorias": [
+    {
+      "id": "menaje_cocina",
+      "nombre": "Menaje y utensilios de cocina institucional",
+      "prioridad": "alta",
+      "palabras": [
+        "\\bollas?\\b",
+        "sartenes?",
+        "utensilios de cocina",
+        "\\bmenaje\\b",
+        "vajilla",
+        "\\bloza\\b",
+        "\\btazas?\\b",
+        "\\bjarros?\\b",
+        "cubiertos de acero",
+        "tablas? de picar",
+        "bandejas? (de )?(acero|aluminio|plastic|melamina)",
+        "\\btermos?\\b",
+        "platos? (de )?(loza|ceramic|melamina|vidrio)"
+      ]
+    }
+  ]
+}

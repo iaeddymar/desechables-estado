@@ -1,0 +1,46 @@
+{
+  "_nota": "Mismo formato que scripts/categorias.json. Toldos plegables (research 16-dic).",
+  "nicho": "toldos",
+  "nombre": "Toldos plegables",
+  "regiones_por_defecto": [
+    13,
+    6,
+    5
+  ],
+  "compradores_objetivo": "Municipios (DIDECO, deportes, cultura), Gendarmería, universidades, SLEP",
+  "codigos_onu": [
+    "30151901",
+    "30221001"
+  ],
+  "rango_monto_clp": [
+    100000,
+    2500000
+  ],
+  "descartar": [
+    "arriendo",
+    "servicios? de",
+    "instalacion de toldo",
+    "mantencion",
+    "reparacion",
+    "toldo (retractil )?de (ventana|fachada|muro)",
+    "toldo electrico",
+    "pergola"
+  ],
+  "contexto": [],
+  "categorias": [
+    {
+      "id": "toldos",
+      "nombre": "Toldos plegables",
+      "prioridad": "alta",
+      "palabras": [
+        "toldos? plegables?",
+        "toldos? (tipo )?arana",
+        "toldos? 3 ?x ?3",
+        "toldos? 3 ?x ?6",
+        "carpas? plegables?",
+        "gazebo",
+        "toldos?"
+      ]
+    }
+  ]
+}

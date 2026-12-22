@@ -1,0 +1,66 @@
+{
+  "_nota": "config_nicho_didactico_jardines: mismo formato que scripts/categorias.json del agente de desechables (descartar, contexto, categorias). Para usarlo, apuntar el radar a este archivo. Generado por research/ con datos de Compra Ágil sep-nov 2026; palabras a afinar tras la primera semana.",
+  "nicho": "didactico_jardines",
+  "nombre": "Material didáctico y juguetes para educación inicial",
+  "regiones_por_defecto": [
+    13,
+    5,
+    6,
+    7
+  ],
+  "compradores_objetivo": "SLEP, DAEM municipales, JUNJI, escuelas (Ley SEP), programas de salud infantil",
+  "codigos_onu": [
+    "60141006",
+    "60141101",
+    "60141102"
+  ],
+  "rango_monto_clp": [
+    100000,
+    2500000
+  ],
+  "descartar": [
+    "servicios? de",
+    "arriendo",
+    "mantencion",
+    "reparacion",
+    "instalacion",
+    "construccion",
+    "\\bobras?\\b",
+    "capacitacion",
+    "transporte",
+    "traslado",
+    "pasajes",
+    "entradas",
+    "alimentos",
+    "colaciones",
+    "medicamento",
+    "farmac",
+    "quirurg",
+    "laboratorio",
+    "computador",
+    "software",
+    "vehicul",
+    "textos? de estudio",
+    "libros?",
+    "planetario",
+    "gps"
+  ],
+  "contexto": [],
+  "categorias": [
+    {
+      "id": "didactico_jardines",
+      "nombre": "Material didáctico y juguetes para educación inicial",
+      "prioridad": "alta",
+      "palabras": [
+        "juguetes?",
+        "juegos? (didactic|educativ|de mesa|de encaje|de construccion)",
+        "material(es)? (didactic|pedagogic)",
+        "ludoteca",
+        "bloques (de|para) construccion",
+        "rompecabezas",
+        "puzzles?",
+        "titeres"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "_nota": "Mismo formato que scripts/categorias.json. Vuelta 3 de research (todo Chile, sep-nov 2026).",
+  "nicho": "reconocimientos",
+  "nombre": "Reconocimientos y premiación",
+  "regiones_por_defecto": [
+    13,
+    5,
+    6,
+    7
+  ],
+  "compradores_objetivo": "Municipios, DAEM y SLEP, Subsecretaría de Educación, universidades, corporaciones de deportes",
+  "codigos_onu": [
+    "49101701",
+    "49101704",
+    "49101702",
+    "60101603",
+    "46171515",
+    "49101602"
+  ],
+  "rango_monto_clp": [
+    100000,
+    2500000
+  ],
+  "descartar": [
+    "servicios? de",
+    "arriendo",
+    "mantencion",
+    "reparacion",
+    "instalacion",
+    "capacitacion",
+    "transporte",
+    "traslado",
+    "entradas",
+    "alimentos",
+    "colaciones",
+    "medicamento",
+    "medalla milagrosa"
+  ],
+  "contexto": [],
+  "categorias": [
+    {
+      "id": "reconocimientos",
+      "nombre": "Reconocimientos y premiación",
+      "prioridad": "alta",
+      "palabras": [
+        "medallas?",
+        "galvanos?",
+        "trofeos?",
+        "copas? (metalicas?|deportivas?)",
+        "piochas?",
+        "\\bpines\\b",
+        "lanyards?",
+        "llaveros? personalizad",
+        "marcos? (para |de )?diplomas?",
+        "reconocimientos?"
+      ]
+    }
+  ]
+}

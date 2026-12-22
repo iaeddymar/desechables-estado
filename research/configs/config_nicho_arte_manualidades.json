@@ -1,0 +1,72 @@
+{
+  "_nota": "config_nicho_arte_manualidades: mismo formato que scripts/categorias.json del agente de desechables (descartar, contexto, categorias). Para usarlo, apuntar el radar a este archivo. Generado por research/ con datos de Compra Ágil sep-nov 2026; palabras a afinar tras la primera semana.",
+  "nicho": "arte_manualidades",
+  "nombre": "Arte y manualidades fungible",
+  "regiones_por_defecto": [
+    6,
+    7,
+    13,
+    5
+  ],
+  "compradores_objetivo": "Jardines, escuelas, programas municipales y de salud mental (talleres)",
+  "codigos_onu": [
+    "14121503",
+    "14111610",
+    "60123001",
+    "60121236",
+    "60121124",
+    "44121707",
+    "60105704"
+  ],
+  "rango_monto_clp": [
+    100000,
+    2500000
+  ],
+  "descartar": [
+    "servicios? de",
+    "arriendo",
+    "mantencion",
+    "reparacion",
+    "instalacion",
+    "construccion",
+    "\\bobras?\\b",
+    "capacitacion",
+    "transporte",
+    "traslado",
+    "pasajes",
+    "entradas",
+    "alimentos",
+    "colaciones",
+    "medicamento",
+    "farmac",
+    "quirurg",
+    "laboratorio",
+    "computador",
+    "software",
+    "vehicul",
+    "extractor",
+    "datalogger"
+  ],
+  "contexto": [],
+  "categorias": [
+    {
+      "id": "arte_manualidades",
+      "nombre": "Arte y manualidades fungible",
+      "prioridad": "alta",
+      "palabras": [
+        "cartulinas?",
+        "goma eva",
+        "plasticina",
+        "temperas?",
+        "papel lustre",
+        "lapices de colores",
+        "pinceles?",
+        "papel kraft",
+        "material(es)? (fungible|de arte|de manualidad)",
+        "manualidades?",
+        "stick fix",
+        "barras? de pegamento"
+      ]
+    }
+  ]
+}

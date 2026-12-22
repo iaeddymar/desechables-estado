@@ -1,0 +1,31 @@
+{
+  "_nota": "Rutas de despacho y organismos prioritarios. Se edita sin tocar el código. Las comunas se comparan en minúsculas y sin tildes. Los códigos de organismo se completan solos en STATE.json la primera vez que el radar los ve en la API; no se escriben a mano si no se conocen.",
+  "regiones_foco": [13, 5, 6],
+  "rutas": {
+    "RM": {
+      "nombre": "Ruta RM",
+      "region": 13,
+      "comunas": ["santiago", "independencia", "recoleta", "providencia", "nunoa", "la florida", "puente alto", "maipu", "pudahuel", "quilicura", "renca", "conchali", "huechuraba", "san bernardo", "la pintana", "el bosque", "la cisterna", "san miguel", "san joaquin", "macul", "penalolen", "la reina", "las condes", "vitacura", "lo barnechea", "estacion central", "cerrillos", "lo espejo", "pedro aguirre cerda", "lo prado", "cerro navia", "quinta normal", "la granja", "san ramon", "colina", "lampa", "tiltil", "buin", "paine", "calera de tango", "talagante", "penaflor", "el monte", "isla de maipo", "padre hurtado", "melipilla", "curacavi", "maria pinto", "alhue", "san pedro", "pirque", "san jose de maipo"]
+    },
+    "COSTA": {
+      "nombre": "Ruta Costa / V",
+      "region": 5,
+      "comunas": ["vina del mar", "valparaiso", "concon", "quilpue", "villa alemana", "limache", "olmue", "quillota", "la calera", "la cruz", "hijuelas", "nogales", "casablanca", "san antonio", "cartagena", "el quisco", "el tabo", "algarrobo", "santo domingo", "los andes", "san felipe", "llay llay", "catemu", "putaendo", "santa maria", "panquehue", "rinconada", "calle larga", "san esteban", "la ligua", "cabildo", "papudo", "zapallar", "puchuncavi", "quintero", "petorca"]
+    },
+    "SUR": {
+      "nombre": "Ruta Sur / VI",
+      "region": 6,
+      "comunas": ["rancagua", "machali", "graneros", "codegua", "mostazal", "requinoa", "rengo", "olivar", "coinco", "coltauco", "donihue", "quinta de tilcoco", "malloa", "san vicente", "pichidegua", "peumo", "las cabras", "san fernando", "chimbarongo", "nancagua", "placilla", "santa cruz", "chepica", "palmilla", "peralillo", "lolol", "pumanque", "pichilemu", "marchigue", "litueche", "la estrella", "navidad", "paredones"]
+    }
+  },
+  "segmentos": {
+    "hospital": ["\\bhospital", "complejo asistencial", "servicio de salud", "\\bcesfam\\b", "\\bcrs\\b", "\\bcdt\\b", "instituto nacional del (cancer|torax)", "posta central", "asistencia publica", "\\bsapu\\b", "\\bsar\\b"],
+    "jardin": ["\\bjunji\\b", "junta nacional de jardines", "\\bintegra\\b", "jardin(es)? infantil", "sala cuna", "\\bvtf\\b", "educacion parvularia"]
+  },
+  "organismos_prioritarios": [
+    {"nombre": "Hospital Dr. Gustavo Fricke", "patron": "gustavo fricke|hospital (dr\\.? )?g\\.? fricke", "ruta": "COSTA", "puntos_extra": 2, "motivo": "top 2 nacional en desechables: $976 MM en 1.211 órdenes"},
+    {"nombre": "Hospital Luis Calvo Mackenna", "patron": "calvo mackenna", "ruta": "RM", "puntos_extra": 1, "motivo": "2.408 órdenes de desechables, compras chicas y seguidas"},
+    {"nombre": "Hospital de Urgencia Asistencia Pública", "patron": "urgencia asistencia publica|posta central", "ruta": "RM", "puntos_extra": 1, "motivo": "$389 MM en 581 órdenes"},
+    {"nombre": "Hospital Regional de Rancagua", "patron": "hospital regional (libertador bernardo o.?higgins )?(de )?rancagua|hospital regional rancagua", "ruta": "SUR", "puntos_extra": 1, "motivo": "zona de baja competencia"}
+  ]
+}

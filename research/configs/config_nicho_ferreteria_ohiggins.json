@@ -1,0 +1,64 @@
+{
+  "_nota": "config_nicho_ferreteria_ohiggins: mismo formato que scripts/categorias.json del agente de desechables (descartar, contexto, categorias). Para usarlo, apuntar el radar a este archivo. Generado por research/ con datos de Compra Ágil sep-nov 2026; palabras a afinar tras la primera semana.",
+  "nicho": "ferreteria_ohiggins",
+  "nombre": "Ferretería menor y eléctrico de mantención (solo O'Higgins)",
+  "regiones_por_defecto": [
+    6
+  ],
+  "compradores_objetivo": "Hospitales y CESFAM de O'Higgins, municipios y DAEM de la VI región",
+  "codigos_onu": [
+    "46171503",
+    "46171501",
+    "39121402"
+  ],
+  "rango_monto_clp": [
+    100000,
+    2500000
+  ],
+  "descartar": [
+    "servicios? de",
+    "arriendo",
+    "mantencion",
+    "reparacion",
+    "instalacion",
+    "construccion",
+    "\\bobras?\\b",
+    "capacitacion",
+    "transporte",
+    "traslado",
+    "pasajes",
+    "entradas",
+    "alimentos",
+    "colaciones",
+    "medicamento",
+    "farmac",
+    "quirurg",
+    "laboratorio",
+    "computador",
+    "software",
+    "vehicul",
+    "silicona",
+    "curacion",
+    "aposito"
+  ],
+  "contexto": [],
+  "categorias": [
+    {
+      "id": "ferreteria_ohiggins",
+      "nombre": "Ferretería menor y eléctrico de mantención (solo O'Higgins)",
+      "prioridad": "alta",
+      "palabras": [
+        "ferreteria",
+        "herramientas",
+        "candados?",
+        "cerraduras?",
+        "ampolletas?",
+        "(focos?|tubos?) led",
+        "alargador(es)?",
+        "zapatillas? electric",
+        "materiales? electric",
+        "cintas? (aisladora|de embalaje)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+ "fuente": "COT_2026-09..11 datos abiertos ChileCompra; regiones 13/5/6; monto 100k-5M",
+ "generado": "2026-12-16",
+ "nichos": {
+  "des": {
+   "compras": 1470,
+   "seleccionadas": 1020,
+   "oferentes_mediana": 5,
+   "ganador_vs_presupuesto_por_oferentes": {
+    "1": {
+     "n": 128,
+     "mediana": 0.989
+    },
+    "2": {
+     "n": 119,
+     "mediana": 0.975
+    },
+    "3": {
+     "n": 119,
+     "mediana": 0.952
+    },
+    "4": {
+     "n": 91,
+     "mediana": 0.877
+    },
+    "5": {
+     "n": 84,
+     "mediana": 0.835
+    },
+    "6": {
+     "n": 65,
+     "mediana": 0.826
+    },
+    "7": {
+     "n": 66,
+     "mediana": 0.824
+    },
+    "8": {
+     "n": 61,
+     "mediana": 0.824
+    },
+    "9": {
+     "n": 46,
+     "mediana": 0.848
+    },
+    "10": {
+     "n": 234,
+     "mediana": 0.762
+    }
+   }
+  },
+  "tol": {
+   "compras": 502,
+   "seleccionadas": 337,
+   "oferentes_mediana": 4,
+   "ganador_vs_presupuesto_por_oferentes": {
+    "1": {
+     "n": 43,
+     "mediana": 0.989
+    },
+    "2": {
+     "n": 53,
+     "mediana": 0.992
+    },
+    "3": {
+     "n": 45,
+     "mediana": 0.914
+    },
+    "4": {
+     "n": 33,
+     "mediana": 0.9
+    },
+    "5": {
+     "n": 31,
+     "mediana": 0.906
+    },
+    "6": {
+     "n": 26,
+     "mediana": 0.846
+    },
+    "7": {
+     "n": 17,
+     "mediana": 0.865
+    },
+    "8": {
+     "n": 12,
+     "mediana": 0.892
+    },
+    "9": {
+     "n": 3,
+     "mediana": 0.849
+    },
+    "10": {
+     "n": 70,
+     "mediana": 0.777
+    }
+   }
+  },
+  "ext": {
+   "compras": 392,
+   "seleccionadas": 272,
+   "oferentes_mediana": 3,
+   "ganador_vs_presupuesto_por_oferentes": {
+    "1": {
+     "n": 54,
+     "mediana": 0.916
+    },
+    "2": {
+     "n": 61,
+     "mediana": 0.713
+    },
+    "3": {
+     "n": 47,
+     "mediana": 0.662
+    },
+    "4": {
+     "n": 34,
+     "mediana": 0.56
+    },
+    "5": {
+     "n": 25,
+     "mediana": 0.571
+    },
+    "6": {
+     "n": 24,
+     "mediana": 0.716
+    },
+    "7": {
+     "n": 7,
+     "mediana": 0.291
+    },
+    "8": {
+     "n": 6,
+     "mediana": 0.922
+    },
+    "9": {
+     "n": 2,
+     "mediana": 0.785
+    },
+    "10": {
+     "n": 12,
+     "mediana": 0.656
+    }
+   }
+  }
+ },
+ "resumen": {
+  "des": {
+   "gana_mas_barato": 0.77,
+   "ganador_vs_presupuesto": 0.885,
+   "ofertas_sobre_presupuesto": {
+    "n": 3330,
+    "ganan": 183
+   },
+   "winrate_por_tramo_precio_vs_presupuesto": {
+    "<=70%": [
+     1129,
+     251
+    ],
+    "70-85%": [
+     716,
+     210
+    ],
+    "85-95%": [
+     684,
+     160
+    ],
+    "95-100%": [
+     847,
+     209
+    ],
+    ">100%": [
+     3330,
+     183
+    ]
+   },
+   "criterio": {
+    "mas_barato_todos_productos": 831,
+    "requisitos_tecnicos": 152,
+    "otro": 31,
+    "plazo_entrega": 10,
+    "NA": 446
+   },
+   "plazo_entrega_dias": {
+    "1": 308,
+    "2": 473,
+    "3": 316,
+    "5": 264
+   },
+   "horas_abierta_mediana": 24
+  },
+  "des_comida": {
+   "compras": 162,
+   "oferentes_mediana": 7,
+   "gana_mas_barato": 0.82,
+   "ganador_vs_presupuesto": 0.85,
+   "ticket_mediano": 400000,
+   "ofertas_sobre_presupuesto": {
+    "n": 397,
+    "ganan": 21
+   }
+  },
+  "tol": {
+   "gana_mas_barato": 0.83,
+   "ganador_vs_presupuesto": 0.91,
+   "horas_abierta_mediana": 48
+  },
+  "ext": {
+   "gana_mas_barato": 0.81,
+   "ganador_vs_presupuesto": 0.737,
+   "horas_abierta_mediana": 48
+  }
+ },
+ "nota": "des = regex desechab|vaso papel|plato|cubierto|servilleta|bombilla|contenedor|envase en título o producto genérico (incluye algo clínico). des_comida = subconjunto por título sin términos clínicos. Script de análisis corrido en el navegador sobre transparenciachc.blob.core.windows.net."
+}

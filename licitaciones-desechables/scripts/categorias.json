@@ -1,0 +1,188 @@
+{
+  "_nota": "Qué busca el radar. Todo se compara en minúsculas y sin tildes. Cada palabra es una expresión regular: \\b marca el borde de una palabra. Se puede editar sin tocar el código. Primero se descarta, después se clasifica en el orden de 'categorias'. Bolsas y guantes quedan en prioridad baja: son de plástico o látex y no están en el catálogo de madera, papel y cartón. Papel y limpieza van antes que alimentación para que «pañuelos desechables» o «esponja desechable» no caigan en alimentación.",
+  "descartar": [
+    "servicios? de (alimentacion|catering|banqueteria|aseo|limpieza)",
+    "(compra|adquisicion|suministro) de alimentos",
+    "(?<!porta )(?<!porta)\\bcolaciones\\b",
+    "\\bviveres\\b",
+    "\\bquirurg",
+    "pabellon",
+    "laboratorio",
+    "farmac",
+    "medicamento",
+    "vacuna",
+    "ambulancia",
+    "construccion",
+    "\\bobras?\\b",
+    "mantencion",
+    "reparacion",
+    "arriendo",
+    "combustible",
+    "vehicul",
+    "uniforme",
+    "mobiliario",
+    "computador",
+    "impresora",
+    "software",
+    "fumigac",
+    "desratiz",
+    "transporte",
+    "traslado de pasajeros",
+    "pasajes",
+    "hospedaje",
+    "repuesto",
+    "\\bserviu\\b",
+    "esteril",
+    "\\bsondas?\\b",
+    "\\btrocar",
+    "\\basas?\\b",
+    "\\bpinzas?\\b",
+    "\\bagujas?\\b",
+    "circuito",
+    "endoscop",
+    "laringoscop",
+    "anoscopio",
+    "especulos?",
+    "irrigacion",
+    "humidificador",
+    "boquillas",
+    "\\bchatas?\\b",
+    "urinario",
+    "ropa desechable",
+    "hemofiltracion",
+    "aspiracion",
+    "recolectora",
+    "oxigeno",
+    "biologos",
+    "informes comerciales",
+    "\\d ?mg\\b",
+    "hojas desechables"
+  ],
+  "contexto": [
+    "desechable",
+    "descartable",
+    "de un solo uso",
+    "biodegradable",
+    "compostable",
+    "carton",
+    "papel",
+    "plastico",
+    "plumavit",
+    "polipapel",
+    "\\bpet\\b",
+    "aseo",
+    "casino",
+    "cafeteria",
+    "eventos?",
+    "ceremonia",
+    "colacion",
+    "oficina"
+  ],
+  "categorias": [
+    {
+      "id": "papel",
+      "nombre": "Papel higiénico y toallas",
+      "prioridad": "alta",
+      "palabras": [
+        "papel(es)? hig\\w*n\\w*c",
+        "papel (tissue|jumbo|confort)",
+        "toallas? (absorbentes?|jumbo|nova)",
+        "toallas? (de )?papel",
+        "toallas? interfoliadas?",
+        "papel (absorbente|secamanos|interfoliado)",
+        "rollos? de papel",
+        "\\bpanuelos?\\b"
+      ]
+    },
+    {
+      "id": "aseo_limpieza",
+      "nombre": "Artículos de aseo",
+      "prioridad": "baja",
+      "palabras": [
+        "\\besponjas?\\b",
+        "\\bdetergentes?\\b",
+        "\\bcloro\\b",
+        "\\blava ?lozas?\\b",
+        "\\blava ?platos\\b"
+      ]
+    },
+    {
+      "id": "alimentacion",
+      "nombre": "Desechables de alimentación",
+      "prioridad": "alta",
+      "palabras": [
+        "desechables?",
+        "descartables?",
+        "de un solo uso",
+        "\\bservilletas?\\b",
+        "\\bbombillas?\\b",
+        "bandejas? (de|para) (alimentos?|comida|plumavit|carton)",
+        "contenedores? (de|para) (alimentos?|comida)",
+        "envases? (desechables?|para alimentos?|de comida)",
+        "manteles? desechables?",
+        "porta ?colacion(es)?",
+        "(envases?|contenedor(es)?|bandejas?|bowls?|cajas?|potes?) .{0,20}\\b(kraft|compostables?|biodegradables?|plumavit|polipapel)\\b",
+        "\\b(sorbetes|pajillas)\\b"
+      ]
+    },
+    {
+      "id": "utensilios",
+      "nombre": "Desechables de alimentación",
+      "prioridad": "alta",
+      "requiere_contexto": true,
+      "palabras": [
+        "\\bvasos?\\b",
+        "\\bplatos?\\b",
+        "\\bcubiertos?\\b",
+        "\\bcuchar(a|ita)s?\\b",
+        "\\btazas?\\b",
+        "\\bvajillas?\\b",
+        "\\bmenaje\\b",
+        "\\bcuberteria\\b",
+        "\\bbowls?\\b",
+        "\\b(revolvedor|removedor|agitador)(es)?\\b",
+        "\\btenedores?\\b",
+        "\\bcuchillos?\\b",
+        "\\bpocillos?\\b",
+        "\\bpotes?\\b",
+        "\\btapas? (para|de) vasos?\\b"
+      ]
+    },
+    {
+      "id": "bolsas",
+      "nombre": "Bolsas (fuera del catálogo: plástico)",
+      "prioridad": "baja",
+      "palabras": [
+        "bolsas? (de|para) (basura|residuos|desechos)",
+        "bolsas? (plasticas?|biodegradables?|compostables?|de papel)",
+        "\\bbolsas?\\b"
+      ]
+    },
+    {
+      "id": "epp",
+      "nombre": "Protección desechable (fuera del catálogo)",
+      "prioridad": "baja",
+      "palabras": [
+        "guantes? (de )?(nitrilo|vinilo|latex|desechables?)",
+        "mascarillas?",
+        "pecheras?",
+        "gorros? desechables?",
+        "cubre ?calzados?",
+        "delantales? desechables?",
+        "cofias?"
+      ]
+    },
+    {
+      "id": "aseo",
+      "nombre": "Artículos de aseo",
+      "prioridad": "baja",
+      "palabras": [
+        "articulos de aseo",
+        "utiles de aseo",
+        "insumos de aseo",
+        "productos de aseo",
+        "dispensador(es)?"
+      ]
+    }
+  ]
+}

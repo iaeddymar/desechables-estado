@@ -1,0 +1,27 @@
+# Secretos
+.env
+.env.*
+*.key
+*.pem
+# Python
+__pycache__/
+*.pyc
+# Datos pesados y registros que genera el PC
+*.db
+*.db-*
+*.zip
+*.log
+SHADOW_LOG.jsonl
+COTIZACIONES_ENVIADAS.csv
+licitaciones-desechables/trabajo/oc/
+licitaciones-desechables/trabajo/historico/
+licitaciones-desechables/trabajo/oportunidades.csv
+licitaciones-desechables/trabajo/vistas.txt
+licitaciones-desechables/trabajo/ultima_corrida.txt
+buscador/salida/
+research/data/raw/
+# Documentos de proveedores y correos
+*.pdf
+licitaciones-desechables/proveedores_cotizaciones/
+licitaciones-desechables/trabajo/correos_enviados.md
+licitaciones-desechables/trabajo/seguimiento-proveedores*

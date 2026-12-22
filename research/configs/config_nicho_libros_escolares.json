@@ -1,0 +1,54 @@
+{
+  "_nota": "Mismo formato que scripts/categorias.json. Vuelta 3 de research (todo Chile, sep-nov 2026).",
+  "nicho": "libros_escolares",
+  "nombre": "Libros escolares e infantiles (plan lector)",
+  "regiones_por_defecto": [
+    13,
+    5,
+    6,
+    7
+  ],
+  "compradores_objetivo": "Subsecretaría de Educación, SLEP, DAEM, escuelas con fondos SEP, bibliotecas CRA",
+  "codigos_onu": [
+    "60102304",
+    "60102301",
+    "55101509",
+    "55111513"
+  ],
+  "rango_monto_clp": [
+    100000,
+    2500000
+  ],
+  "descartar": [
+    "servicios? de",
+    "arriendo",
+    "mantencion",
+    "reparacion",
+    "instalacion",
+    "capacitacion",
+    "transporte",
+    "traslado",
+    "entradas",
+    "alimentos",
+    "colaciones",
+    "medicamento",
+    "libro de (clases|registro|actas)",
+    "libro de novedades"
+  ],
+  "contexto": [],
+  "categorias": [
+    {
+      "id": "libros_escolares",
+      "nombre": "Libros escolares e infantiles (plan lector)",
+      "prioridad": "alta",
+      "palabras": [
+        "libros?",
+        "plan lector",
+        "lectura complementaria",
+        "cuentos?",
+        "literatura infantil",
+        "textos? escolares"
+      ]
+    }
+  ]
+}

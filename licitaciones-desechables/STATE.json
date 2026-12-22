@@ -1,0 +1,327 @@
+{
+  "_nota": "Memoria del sistema. La actualizan los scripts (sistema.py) y el agente al cerrar cada ciclo. Los valores con estado 'supuesto' sirven solo para simular; en vivo se exige 'confirmado'.",
+  "actualizado": "2026-12-22 11:28",
+  "fase": "Loop A terminado · esperando trámites del dueño para Loop B",
+  "loops": {
+    "A": {
+      "estado": "terminado",
+      "ciclos": 1,
+      "ultimo": "2026-12-15",
+      "resultado": "pruebas al 100%"
+    },
+    "B": {
+      "estado": "bloqueado",
+      "ciclos": 19,
+      "bloqueado_por": [
+        "ticket API",
+        "costos de proveedor (al menos de referencia)",
+        "correr en el computador de Eddy o permitir el host en la nube"
+      ]
+    },
+    "C": {
+      "estado": "bloqueado",
+      "bloqueado_por": [
+        "inicio de actividades en primera categoría",
+        "factura electrónica",
+        "Registro de Proveedores hábil",
+        "trámite personal previo"
+      ]
+    }
+  },
+  "parametros": {
+    "ticket_minimo": 100000,
+    "margen_minimo": 0.25,
+    "margen_objetivo": 0.25,
+    "regiones": [
+      13,
+      5,
+      6
+    ],
+    "solo_compra_agil": false,
+    "segmento_estricto": false,
+    "contexto_pusu_por_defecto": "local",
+    "min_ordenes_por_viaje": 1,
+    "minimo_casos_auditoria": 10,
+    "estados_shadow": [
+      "publicada",
+      "cerrada"
+    ],
+    "flete": {
+      "estado": "supuesto",
+      "fuente": "supuesto Eddy lote chico",
+      "nota": "supuesto de Eddy 16-dic (flete barato en lote chico; tarifa referencial Blue Express feb-2026, neto). CLP neto por caja (con IVA ÷ 1,19), tramo según el mayor entre peso real y volumétrico (L×A×H/4000). Sobre 25 kg se divide en cajas de 25 kg. En RM flete 0 si la mercadería es ≥ $100.000 y el proveedor es Esquina Blanca (confirmar entrega directa al hospital).",
+      "tramos_kg": {
+        "M": 6,
+        "L": 16,
+        "XL": 25
+      },
+      "RM": {
+        "M": 3950,
+        "L": 4790,
+        "XL": 6387
+      },
+      "COSTA": {
+        "M": 5042,
+        "L": 6471,
+        "XL": 8151
+      },
+      "SUR": {
+        "M": 5378,
+        "L": 6975,
+        "XL": 9496
+      }
+    },
+    "flete_dedicado": {
+      "RM": {
+        "base": 15000,
+        "por_parada": 5000,
+        "estado": "supuesto",
+        "nota": "un viaje en Santiago; reemplazar con tarifa real de quien despacha"
+      },
+      "COSTA": {
+        "base": 60000,
+        "por_parada": 8000,
+        "estado": "supuesto",
+        "nota": "Santiago–Viña ida y vuelta con peajes; reemplazar con tarifa real"
+      },
+      "SUR": {
+        "base": 50000,
+        "por_parada": 8000,
+        "estado": "supuesto",
+        "nota": "Santiago–Rancagua ida y vuelta con peajes; reemplazar con tarifa real"
+      },
+      "_nota": "solo Tier 2: un viaje dedicado por orden"
+    },
+    "ticket_maximo": 5000000,
+    "tier2_desde": 1500000,
+    "margen_minimo_tier2": 0.2,
+    "margen_objetivo_tier2": 0.2,
+    "capital_trabajo_tope": 30000000,
+    "peso_ofertas_en_evaluacion": 0.4,
+    "incluir_licitaciones_l1": true,
+    "plazos_pago": {
+      "_nota": "Días desde la recepción conforme hasta el pago, por organismo. Vacío = 30 días supuesto. Llenar solo con datos reales (pagos recibidos o el indicador de pago oportuno de ChileCompra)."
+    }
+  },
+  "organismos_prioritarios": [
+    "Hospital Dr. Gustavo Fricke",
+    "Hospital Luis Calvo Mackenna",
+    "Hospital de Urgencia Asistencia Pública",
+    "Hospital Regional de Rancagua"
+  ],
+  "organismos_mapeados": {
+    "Hospital Dr. Gustavo Fricke": "61.606.602-1",
+    "Hospital Regional de Rancagua": "61.602.138-9",
+    "Hospital de Urgencia Asistencia Pública": "61.608.602-2"
+  },
+  "_organismos_mapeados_nota": "Los códigos de organismo se llenan solos cuando el modo sombra los ve en la API. No se escriben a mano.",
+  "ley_plasticos": {
+    "fuente": "Ley 21.368 modificada por Ley 21.847 (Diario Oficial 9-nov-2026)",
+    "consumo_en_local": "solo madera, papel y/o cartón (o reutilizable)",
+    "para_llevar": "no plástico, o plástico compostable certificado; mientras la certificación no sea exigible, basta un informe de ensayo",
+    "regla_del_negocio": "material agnóstico (Eddy, 17-dic): manda lo que pide la compra y sus bases. La ley es advertencia, salvo que la compra o las bases exijan un material o la Ley 21.368: ahí es obligatoria. Plástico solo con proveedor y costo reales."
+  },
+  "red": {
+    "api_desde_la_nube": "bloqueada: el entorno de Claude en la nube no permite api.mercadopublico.cl ni api2.mercadopublico.cl (probado 15-dic). Correr en el computador de Eddy o agregar esos hosts en la configuración del entorno."
+  },
+  "metricas": {
+    "pruebas_loop_a": {
+      "fecha": "2026-12-15",
+      "prueba_radar": "18/18",
+      "prueba_sistema": "44/44",
+      "validar": "todo en orden",
+      "skus_ofertables_sin_costo": 15
+    },
+    "ultimo_shadow": {
+      "fecha": "2026-12-22 11:28",
+      "registros": 1,
+      "por_resultado": {
+        "cotizable": 1
+      },
+      "piden_plastico": 1,
+      "sin_proveedor_plastico": 0
+    },
+    "ultima_auditoria": {
+      "fecha": "2026-12-22 09:28",
+      "casos_con_ganador": 6,
+      "perdidas_por_precio": 3,
+      "tasa_perdida": 0.5,
+      "causas": {
+        "costo de compra": 3,
+        "flete": 0
+      },
+      "ajuste": null,
+      "casos": [
+        {
+          "codigo": "1704-4275-COT26",
+          "nuestro": 2184000,
+          "ganador": 84000.0,
+          "base": "por ítem"
+        },
+        {
+          "codigo": "1704-4273-COT26",
+          "nuestro": 460000,
+          "ganador": 180000.0,
+          "base": "por ítem"
+        },
+        {
+          "codigo": "2407-772-COT26",
+          "nuestro": 4735,
+          "ganador": 142500.0,
+          "base": "por ítem"
+        },
+        {
+          "codigo": "3632-178-COT26",
+          "nuestro": 1680,
+          "ganador": 134400.0,
+          "base": "por ítem"
+        },
+        {
+          "codigo": "3047-489-COT26",
+          "nuestro": 320000,
+          "ganador": 535000.0,
+          "base": "por ítem"
+        },
+        {
+          "codigo": "837-550-COT26",
+          "nuestro": 4000000,
+          "ganador": 3200000.0,
+          "base": "por ítem"
+        }
+      ]
+    },
+    "simulacion_ejemplo": "Fricke ficticio: 3.000 cubiertos + 2.000 vasos, costos de referencia, flete Costa supuesto $60.000 → $182.000 neto (cubierto $34, vaso $40). El flete de un viaje solo es 41% del costo: conviene juntar órdenes en la ruta V.",
+    "ultimos_ganadores": {
+      "fecha": "2026-12-22 09:28",
+      "dias": 4,
+      "oc_ag": 11622,
+      "cruces": 25,
+      "detalles": 486,
+      "ganadores_nuevos": 25
+    },
+    "precios_mercado": {
+      "CUB-MAD-CUC": {
+        "n": 4,
+        "normalizados": 1,
+        "mediana": 20.0,
+        "min": 17.0,
+        "max": 22.2,
+        "costo_maximo_puesto": 16.0
+      },
+      "VAS-PAP-08": {
+        "n": 9,
+        "normalizados": 3,
+        "mediana": 67.0,
+        "min": 29.0,
+        "max": 150.0,
+        "costo_maximo_puesto": 53.6
+      },
+      "REV-MAD-01": {
+        "n": 8,
+        "normalizados": 4,
+        "mediana": 3.0,
+        "min": 2.0,
+        "max": 4.5,
+        "costo_maximo_puesto": 2.4
+      },
+      "CUB-MAD-TEN": {
+        "n": 3,
+        "normalizados": 3,
+        "mediana": 180.0,
+        "min": 22.2,
+        "max": 180.0,
+        "costo_maximo_puesto": 144.0
+      },
+      "POT-PAP-12": {
+        "n": 3,
+        "normalizados": 0,
+        "mediana": 56.0,
+        "min": 56.0,
+        "max": 33397.0,
+        "costo_maximo_puesto": 44.8
+      },
+      "TOL-CAL-33": {
+        "n": 16,
+        "normalizados": 0,
+        "mediana": 91691.0,
+        "min": 12341.0,
+        "max": 800000.0,
+        "costo_maximo_puesto": 73352.8
+      },
+      "BAN-CAR-N3": {
+        "n": 6,
+        "normalizados": 2,
+        "mediana": 698.0,
+        "min": 240.0,
+        "max": 800.0,
+        "costo_maximo_puesto": 558.4
+      },
+      "CON-CAR-BIS": {
+        "n": 3,
+        "normalizados": 1,
+        "mediana": 30642.0,
+        "min": 7000.0,
+        "max": 55746.0,
+        "costo_maximo_puesto": 24513.6
+      },
+      "PLA-CAR-18": {
+        "n": 1,
+        "normalizados": 0,
+        "mediana": 47.0,
+        "min": 47.0,
+        "max": 47.0,
+        "costo_maximo_puesto": 37.6
+      },
+      "_excluidos_no_unitarios": 0
+    }
+  },
+  "bloqueos": [
+    {
+      "tipo": "tramite",
+      "detalle": "Pedir ticket API con ClaveÚnica",
+      "en": "HUMAN_QUEUE.md #3"
+    },
+    {
+      "tipo": "tramite",
+      "detalle": "Trámite personal previo de Eddy",
+      "en": "HUMAN_QUEUE.md #1"
+    },
+    {
+      "tipo": "datos",
+      "detalle": "Costos de proveedor: enviar correo a CEA y Europack",
+      "en": "HUMAN_QUEUE.md #4"
+    }
+  ],
+  "aprobaciones": {},
+  "caja": {
+    "tope": 30000000,
+    "adjudicadas": 0,
+    "facturadas": 0,
+    "en_evaluacion_100": 0,
+    "en_evaluacion_40": 0,
+    "total": 0,
+    "disponible": 30000000,
+    "peor_caso": 0,
+    "ordenes": 0,
+    "proximos_retornos": []
+  },
+  "directiva": {
+    "version": "16-dic-2026 (operación, caja y escalamiento)",
+    "invariantes": [
+      "Compra Ágil y L1 entre $100.000 y $5.000.000",
+      "Tier 1 <$1,5M: (costo + flete por caja según tramos de peso) × 1,25; Tier 2 $1,5M-$5M: (costo + flete dedicado) × 1,20",
+      "capital comprometido ≤ $30.000.000 (adjudicadas + facturadas + 40% en evaluación)",
+      "retorno de caja según plazo de pago del organismo (30 días supuesto si no hay datos)",
+      "cumplir requisitos técnicos de la compra y sus bases (incluida la Ley de plásticos cuando la base lo exija)",
+      "RM, V (Fricke prioritario) y VI; hospitales y jardines",
+      "identidad de persona natural, sin otras empresas"
+    ],
+    "cambios": [
+      {
+        "fecha": "2026-12-17",
+        "de": "Eddy",
+        "cambio": "Material agnóstico: si piden plástico calza plástico (hoy solo el PLA de Esquina Blanca tiene costo), si piden madera o papel ese material, si no indican cualquiera con nota «material no indicado». Pedir plástico ya no descarta ni resta puntos en el radar. Bowls kraft con tapa plástica, CUB-CPLA-EB y COL-COM-DIV pasan a ofertables. Sin SKU plástico con costo: «sin producto en catálogo (falta proveedor de plástico)», contado aparte en metricas.ultimo_shadow."
+      }
+    ]
+  }
+}

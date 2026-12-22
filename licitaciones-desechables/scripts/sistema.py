@@ -11,7 +11,11 @@ Usos:
   python3 scripts/sistema.py shadow --fuente json --archivo ejemplo.json   # lo mismo, con datos guardados
   python3 scripts/sistema.py auditar                       # Loop B: compara simulado vs. ganador y ajusta STATE.json
   python3 scripts/sistema.py cotizar CODIGO                # Loop C: borrador de cotización para aprobar
+  python3 scripts/sistema.py stock CODIGO --proveedor "X" --si --nota "WhatsApp 10:15"   # Loop C: anota que el proveedor confirmó stock
   python3 scripts/sistema.py aprobar CODIGO                # Loop C: el dueño aprueba (luego la sube él)
+
+`aprobar` se bloquea si algún proveedor de la oferta no confirmó stock y precio por escrito en las últimas
+STOCK_VIGENCIA_HORAS horas (`cotizar` deja el mensaje listo en trabajo/ofertas/CODIGO/confirmar-stock.md).
 """
 import argparse, csv, datetime as dt, json, math, pathlib, re, sys, unicodedata
 
@@ -27,6 +31,7 @@ TICKET_MAXIMO = 5_000_000
 TIER2_DESDE = 1_500_000
 MARGEN_MINIMO = 0.25            # Tier 1
 MARGEN_MINIMO_TIER2 = 0.20      # Tier 2: volumen, flete dedicado
+STOCK_VIGENCIA_HORAS = 24       # la confirmación de stock del proveedor vale un día
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import cashflow_guard  # noqa: E402  tope de capital de trabajo $30.000.000
 import objetivo  # noqa: E402  puntaje 0-100 y precio objetivo (playbook 05)
@@ -1105,8 +1110,75 @@ def borrador_cotizacion(reg, empresa_md=RAIZ / "empresa" / "empresa.md"):
         L += ["**Falta resolver antes de enviar:**", ""] + [f"- {x}" for x in reg["faltan"]] + [""]
     if any(l.get("fuente_costo") != "confirmado" for l in reg.get("lineas") or []):
         L += ["**Ojo:** hay costos de referencia sin confirmar. No se envía hasta que el proveedor confirme precio y stock.", ""]
+    L += ["**Stock:** antes de aprobar, cada proveedor debe confirmar stock y precio por escrito (mensaje listo en "
+          "`confirmar-stock.md`; luego `python3 scripts/sistema.py stock " + reg["codigo"] + " --proveedor \"…\" --si`).", ""]
     L += ["Estado: **esperando aprobación del dueño.** Para aprobar: `python3 scripts/sistema.py aprobar " + reg["codigo"] + "`"]
     return "\n".join(L) + "\n"
+
+
+def proveedores_de(reg, catalogo=None):
+    """Agrupa las líneas de la oferta por proveedor (del catálogo si la línea no lo trae)."""
+    catalogo = catalogo if catalogo is not None else leer_catalogo()
+    prov_sku = {s["sku"]: (s.get("proveedor") or "por definir") for s in catalogo}
+    grupos = {}
+    for l in reg.get("lineas") or []:
+        p = l.get("proveedor") or prov_sku.get(l.get("sku"), "por definir")
+        grupos.setdefault(p, []).append(l)
+    return grupos
+
+
+def mensaje_confirmar_stock(reg, proveedor, lineas, catalogo=None):
+    """Mensaje corto (WhatsApp o correo) para confirmar stock y precio antes de cotizar."""
+    catalogo = catalogo if catalogo is not None else leer_catalogo()
+    info = {s["sku"]: s for s in catalogo}
+    items = []
+    for l in lineas:
+        s = info.get(l["sku"], {})
+        costo = l.get("costo_unit")
+        cant = f"{l['cantidad']:,}".replace(",", ".")
+        items.append(f"- {s.get('producto') or l['sku']}: {cant} u"
+                     + ((f" (su precio ${costo:.2f}".replace(".", ",") + " neto"
+                         + (f" del {s.get('fecha_costo')})" if s.get("fecha_costo") else ")")) if costo else ""))
+    destino = reg.get("comuna") or reg.get("ruta") or "Santiago"
+    return "\n".join([
+        "Hola, buenos días. Soy Edison Marchant.",
+        "",
+        "Estoy por cotizar una compra y antes necesito confirmar con ustedes stock y precio para:",
+        *items,
+        "",
+        f"Sería para entregar en {destino} dentro de los próximos días hábiles. "
+        "¿Tienen stock hoy y se mantiene el precio? Si pueden responderme hoy, mejor.",
+        "",
+        "Muchas gracias,",
+        "Edison Marchant",
+    ])
+
+
+def estado_stock(ap, ahora=None):
+    """Devuelve (ok, faltan): ok si todos los proveedores confirmaron stock dentro de la vigencia."""
+    ahora = ahora or dt.datetime.now()
+    faltan = []
+    for p, c in (ap.get("stock") or {}).items():
+        if not c.get("confirmado"):
+            faltan.append(f"{p}: sin confirmar")
+            continue
+        try:
+            f = dt.datetime.strptime(c["fecha"], "%Y-%m-%d %H:%M")
+        except (KeyError, ValueError):
+            faltan.append(f"{p}: fecha inválida"); continue
+        if (ahora - f).total_seconds() > STOCK_VIGENCIA_HORAS * 3600:
+            faltan.append(f"{p}: confirmación vencida ({c['fecha']}), volver a preguntar")
+    if not ap.get("stock"):
+        faltan.append("ningún proveedor registrado")
+    return not faltan, faltan
+
+
+def cantidades(lineas):
+    """{sku: cantidad} de un proveedor: si cambia, la confirmación anterior ya no sirve."""
+    r = {}
+    for l in lineas:
+        r[l["sku"]] = r.get(l["sku"], 0) + l["cantidad"]
+    return r
 
 
 # ======================================================================= comandos
@@ -1223,7 +1295,21 @@ def cmd_cotizar(a):
     out = RAIZ / "trabajo" / "ofertas" / a.codigo
     out.mkdir(parents=True, exist_ok=True)
     (out / "cotizacion.md").write_text(borrador_cotizacion(reg), encoding="utf-8")
+    catalogo = leer_catalogo()
+    grupos = proveedores_de(reg, catalogo)
+    partes = [f"# Confirmar stock antes de cotizar · {a.codigo}", "",
+              "Paso obligatorio. Envía (tú, por WhatsApp o correo) un mensaje a cada proveedor y espera su respuesta por escrito.",
+              "Si alguno no confirma o no tiene stock, la oferta no se aprueba: cambia de proveedor o descarta la compra.", ""]
+    for p, ls in grupos.items():
+        partes += [f"## {p}", "", "```", mensaje_confirmar_stock(reg, p, ls, catalogo), "```", "",
+                   f"Al recibir el sí: `python3 scripts/sistema.py stock {a.codigo} --proveedor \"{p}\" --si --nota \"canal, hora, quién\"`", ""]
+    (out / "confirmar-stock.md").write_text("\n".join(partes), encoding="utf-8")
     st = leer_estado()
+    previo = (st.get("aprobaciones") or {}).get(a.codigo, {}).get("stock") or {}
+    stock = {}
+    for p, ls in grupos.items():   # la confirmación se conserva solo si se piden los mismos productos y cantidades
+        cant = cantidades(ls)
+        stock[p] = previo[p] if previo.get(p, {}).get("cantidades") == cant else {"confirmado": False, "cantidades": cant}
     confirmado = all(l.get("fuente_costo") == "confirmado" for l in reg["lineas"]) and not reg.get("faltan") \
         and reg.get("fuente_flete") == "confirmado" and reg.get("cabe_presupuesto") is not False and not reg.get("bloqueo_objetivo")
     ok_caja, motivo_caja, _ = cashflow_guard.puede_ofertar(reg.get("costo_total") or 0)
@@ -1231,7 +1317,8 @@ def cmd_cotizar(a):
     st.setdefault("aprobaciones", {})[a.codigo] = {"estado": "esperando", "precio_neto": reg.get("precio_simulado"),
                                                    "capital": reg.get("costo_total"), "utilidad": reg.get("utilidad"),
                                                    "organismo": reg.get("organismo"), "tier": tier,
-                                                   "listo_para_enviar": confirmado and ok_caja, "caja": motivo_caja}
+                                                   "listo_para_enviar": confirmado and ok_caja, "caja": motivo_caja,
+                                                   "stock": stock}
     guardar_estado(st)
     if tier == 2:
         hq = RAIZ / "HUMAN_QUEUE.md"
@@ -1243,7 +1330,8 @@ def cmd_cotizar(a):
             if "## Ofertas Tier 2 para aprobar" not in txt:
                 txt += "\n---\n\n## Ofertas Tier 2 para aprobar\n\n"
             hq.write_text(txt.rstrip("\n") + "\n" + linea + "\n", encoding="utf-8")
-    print(f"Borrador en {out / 'cotizacion.md'}. Espera tu aprobación.")
+    print(f"Borrador en {out / 'cotizacion.md'}. Antes de aprobar, confirma stock con: {', '.join(grupos)} "
+          f"(mensajes en {out / 'confirmar-stock.md'}).")
 
 
 ENVIADAS_F = RAIZ / "COTIZACIONES_ENVIADAS.csv"
@@ -1281,6 +1369,21 @@ def cmd_enviada(a):
     print(f"Anotada: {cod} {nombre} · {pesos(precio)} con IVA. Te aviso por Telegram si pasa a segundo llamado.")
 
 
+def cmd_stock(a):
+    st = leer_estado()
+    ap = st.setdefault("aprobaciones", {}).get(a.codigo)
+    if not ap:
+        sys.exit("Ese código no tiene borrador. Corre antes `cotizar`.")
+    stock = ap.setdefault("stock", {})
+    if a.proveedor not in stock:
+        sys.exit(f"«{a.proveedor}» no es proveedor de esta oferta. Proveedores: {', '.join(stock) or 'ninguno'}")
+    stock[a.proveedor] = {**stock[a.proveedor], "confirmado": bool(a.si), "fecha": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "nota": a.nota or ""}
+    guardar_estado(st)
+    ok, faltan = estado_stock(ap)
+    print(("Stock confirmado" if a.si else "Anotado: SIN stock") + f" con {a.proveedor}. "
+          + ("Todos los proveedores confirmaron." if ok else "Falta: " + "; ".join(faltan)))
+
+
 def cmd_aprobar(a):
     st = leer_estado()
     ap = st.setdefault("aprobaciones", {}).get(a.codigo)
@@ -1288,6 +1391,10 @@ def cmd_aprobar(a):
         sys.exit("Ese código no tiene borrador.")
     if not ap.get("listo_para_enviar"):
         sys.exit("No se puede aprobar: hay costos o flete sin confirmar, ítems sin producto, no cabe en el presupuesto o no hay caja. Revisa el borrador.")
+    ok_stock, faltan = estado_stock(ap)
+    if not ok_stock:
+        sys.exit("No se puede aprobar: falta confirmar stock con el proveedor (" + "; ".join(faltan) + "). "
+                 f"Mensajes listos en trabajo/ofertas/{a.codigo}/confirmar-stock.md")
     ok_caja, motivo_caja, _ = cashflow_guard.puede_ofertar(ap.get("capital") or 0)
     if not ok_caja:
         sys.exit("No se puede aprobar: supera el tope de capital de trabajo. " + motivo_caja)
@@ -1316,10 +1423,14 @@ def main():
     dd.add_argument("--dias", type=int, default=7)
     dd.add_argument("--max-paginas", type=int, default=40)
     c = sub.add_parser("cotizar"); c.add_argument("codigo")
+    k = sub.add_parser("stock", help="anota que el proveedor confirmó (o no) stock y precio para una oferta")
+    k.add_argument("codigo"); k.add_argument("--proveedor", required=True)
+    k.add_argument("--si", action="store_true", help="confirmó stock y precio (sin esta opción se anota que NO)")
+    k.add_argument("--nota", default="")
     p = sub.add_parser("aprobar"); p.add_argument("codigo")
     e = sub.add_parser("enviada", help="anota una cotización ya enviada"); e.add_argument("codigo"); e.add_argument("precio", help="total con IVA")
     a = ap.parse_args()
-    {"validar": cmd_validar, "shadow": cmd_shadow, "auditar": cmd_auditar, "ganadores": cmd_ganadores, "diario": cmd_diario, "cotizar": cmd_cotizar, "aprobar": cmd_aprobar, "enviada": cmd_enviada}[a.cmd](a)
+    {"validar": cmd_validar, "shadow": cmd_shadow, "auditar": cmd_auditar, "ganadores": cmd_ganadores, "diario": cmd_diario, "cotizar": cmd_cotizar, "stock": cmd_stock, "aprobar": cmd_aprobar, "enviada": cmd_enviada}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -62,6 +62,7 @@ Desde el 15-dic-2026 el agente corre en `Documentos\Desechables Estado\licitacio
 ## Caja y tiers (16-dic-2026)
 
 - `scripts/cashflow_guard.py estado` muestra el capital comprometido sobre el tope de $30.000.000 y los retornos esperados; `probar 1200000 "Hospital X"` dice si cabe una oferta nueva.
+- **Confirmar stock antes de aprobar:** `sistema.py cotizar CÓDIGO` deja un mensaje por proveedor en `trabajo/ofertas/CÓDIGO/confirmar-stock.md`. Lo envías tú. Con su respuesta escrita: `sistema.py stock CÓDIGO --proveedor "X" --si --nota "WhatsApp 10:15"` (sin `--si` si dijo que no). `aprobar` se bloquea hasta que confirmen todos, y la confirmación vence a las 24 horas o si cambian los productos o cantidades.
 - `CASHFLOW_LEDGER.csv` es el libro de caja. `sistema.py aprobar` agrega la oferta como «En_Evaluacion»; los cambios a Adjudicada, Facturada y Pagada se anotan a mano (o se le piden al agente).
 - Compras de $1.500.000 a $5.000.000 son Tier 2: margen mínimo 20% con flete dedicado, y la aprobación pasa por `HUMAN_QUEUE.md`.
 - El radar ahora mira también licitaciones L1 (`--sin-l1` para saltarlas) y descarta lo que pase de $5.000.000.

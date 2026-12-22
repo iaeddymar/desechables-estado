@@ -6,6 +6,7 @@ Este README es para otra IA o persona que llega sin contexto. Copia del proyecto
 
 ## Por dónde empezar
 
+0. `AGENTS.md`: las reglas duras, en corto.
 1. `licitaciones-desechables/SKILL.md`: instrucciones y reglas del agente.
 2. `licitaciones-desechables/README.md`: cómo corre cada día y qué hace cada script.
 3. `playbook/README.md`: cómo se gana una Compra Ágil, con datos reales.
@@ -26,10 +27,9 @@ Este README es para otra IA o persona que llega sin contexto. Copia del proyecto
 | `· CATALOGO_COSTOS.csv`, `STATE.json` | Costos por producto y parámetros |
 | `· pruebas/` | Pruebas sin internet |
 | `· informes/`, `trabajo/informes/` | Análisis de proveedores, precios y márgenes |
-| `· pendiente-integrar/` | Código que falta unir (ver abajo) |
 | `playbook/` | Reglas, plazos, checklist y patrones de ganadores |
 | `research/` | Búsqueda de otros nichos, con su propio `LEEME.md` |
-| `buscador/` | Primera versión, reemplazada por `radar.py`. Solo referencia |
+| `legacy/buscador/` | Primera versión, reemplazada por `radar.py`. No se usa, solo referencia |
 
 ## Reglas que no se rompen
 
@@ -39,7 +39,7 @@ Este README es para otra IA o persona que llega sin contexto. Copia del proyecto
 - El presupuesto de Mercado Público viene **con IVA**; los costos del catálogo son **netos**.
 - Un presupuesto redondo que se repite es relleno: mirar lo que ganó antes, no el presupuesto.
 - El material (plástico, papel, madera) lo decide cada compra y sus bases.
-- Antes de cotizar, el proveedor confirma stock y precio por escrito.
+- Antes de cotizar, el proveedor confirma stock y precio por escrito. `sistema.py aprobar` se bloquea si falta o tiene más de 24 horas.
 
 ## Cómo probarlo
 
@@ -52,15 +52,19 @@ python3 pruebas/prueba_sistema.py
 
 Y lo mismo con `prueba_radar`, `prueba_historico`, `prueba_objetivo`, `prueba_analisis` y `prueba_avisar`.
 
-Para usarlo en vivo hacen falta, como variables de entorno y nunca en archivos del repositorio: `MP_TICKET` (API de Mercado Público), `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`.
+Para usarlo en vivo hacen falta, como variables de entorno y nunca en archivos del repositorio: `MP_TICKET` (API de Mercado Público), `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`. Ver `licitaciones-desechables/.env.example`.
 
-## Importante: la copia que corre está en el PC de Eddy
+## Flujo de trabajo con Git
 
-El radar corre cada día en su PC (Windows), en una carpeta con su propio historial de git. **Este repositorio no se sincroniza solo con ella**: un cambio hecho aquí no llega al radar hasta copiarlo al PC, y al revés. Trabaja en una rama y avisa a Eddy qué archivos cambiaste.
+**Este repositorio es la fuente común.** Todo cambio, de una persona o de una IA, pasa por aquí:
 
-## Pendiente conocido
+1. **Antes de empezar, traer lo último:** `git switch main` y `git pull`. También en el PC, antes de tocar nada.
+2. **Rama propia:** `git switch -c nombre-del-cambio`, por ejemplo `confirmar-stock`.
+3. **Probar** lo que cambiaste y hacer un commit que diga qué y por qué.
+4. **Subir la rama:** `git push -u origin nombre-del-cambio`. Se une a `main` cuando Eddy da el visto bueno.
+5. **Instalar en el PC**, si el cambio toca el sistema: con respaldo y fuera de una pasada del radar (8:00, 11:00, 14:30 y 17:30).
 
-`licitaciones-desechables/pendiente-integrar/confirmar-stock/` tiene la versión del 21-dic con el paso obligatorio de confirmar stock (`sistema.py stock`, y `aprobar` bloqueado sin confirmación de menos de 24 horas). La versión principal no lo trae, porque los dos cambios se hicieron en copias distintas. Hay que pasar esas funciones al `scripts/sistema.py` actual. **No reemplazar el archivo entero**: es más antiguo y se perderían mejoras.
+**Ojo, hoy el PC no es un clon de este repositorio.** El radar corre en una carpeta de Windows con su propio historial de git, que equivale a `licitaciones-desechables/`. Ahí `git pull` todavía no trae nada de aquí: los archivos se copian a mano, en los dos sentidos. Antes de copiar uno, compáralo con el del otro lado para no pisar cambios más nuevos.
 
 ## Qué se dejó fuera
 

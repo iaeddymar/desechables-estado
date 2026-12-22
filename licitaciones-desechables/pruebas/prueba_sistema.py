@@ -356,6 +356,36 @@ ver(any(s["sku"] == "CUB-MAD-KIT" and s["costo_referencia"] == 109.5 for s in ca
     all(s["costo_neto_unitario"] and s["fecha_costo"] for s in cat_real if s.get("estado_costo") == "confirmado"),
     "catálogo con referencias de proveedores; todo costo confirmado trae valor y fecha")
 
+print("11b. Candado de stock: no se aprueba sin que el proveedor confirme stock")
+(sb / "SHADOW_LOG.jsonl").write_text(json.dumps({**sim_fr, "codigo": "8-8-COT26", "fuente_flete": "confirmado", "cabe_presupuesto": True,
+    "faltan": [], "costo_total": 1000, "utilidad": 250,
+    "lineas": [dict(l, fuente_costo="confirmado", material="papel", total=1, proveedor="Junaplas") for l in sim_fr["lineas"]]}) + "\n", encoding="utf-8")
+py = lambda *x: subprocess.run([sys.executable, str(sb / "scripts" / "sistema.py"), *x], capture_output=True, text=True)
+r1 = py("cotizar", "8-8-COT26"); r2 = py("aprobar", "8-8-COT26")
+msg = (sb / "trabajo" / "ofertas" / "8-8-COT26" / "confirmar-stock.md")
+ver(r1.returncode == 0 and msg.exists() and "Junaplas" in msg.read_text(encoding="utf-8"), "cotizar deja el mensaje para confirmar stock con Junaplas")
+ver(r2.returncode != 0 and "stock" in (r2.stderr + r2.stdout), "aprobar se bloquea sin confirmación de stock")
+r3 = py("stock", "8-8-COT26", "--proveedor", "Otro", "--si")
+ver(r3.returncode != 0, "no acepta un proveedor que no está en la oferta")
+r4 = py("stock", "8-8-COT26", "--proveedor", "Junaplas"); r5 = py("aprobar", "8-8-COT26")
+ver(r4.returncode == 0 and r5.returncode != 0, "si el proveedor dice que no hay stock, sigue bloqueada")
+r6 = py("stock", "8-8-COT26", "--proveedor", "Junaplas", "--si", "--nota", "WA prueba"); r7 = py("aprobar", "8-8-COT26")
+ver(r6.returncode == 0 and r7.returncode == 0 and "Aprobada" in r7.stdout, "con el sí del proveedor, se aprueba")
+vencido = {"stock": {"Junaplas": {"confirmado": True, "fecha": "2026-01-01 10:00"}}}
+ver(not sistema.estado_stock(vencido, dt.datetime(2026, 1, 2, 10, 1))[0] and sistema.estado_stock(vencido, dt.datetime(2026, 1, 2, 9, 59))[0],
+    "la confirmación vence a las 24 horas")
+r8 = py("cotizar", "8-8-COT26")
+guardado = lambda: json.loads((sb / "STATE.json").read_text(encoding="utf-8"))["aprobaciones"]["8-8-COT26"]["stock"]["Junaplas"]
+ver(r8.returncode == 0 and guardado()["confirmado"], "repetir cotizar con lo mismo conserva la confirmación")
+reg88 = json.loads((sb / "SHADOW_LOG.jsonl").read_text(encoding="utf-8"))
+reg88["lineas"][0]["cantidad"] *= 2
+(sb / "SHADOW_LOG.jsonl").write_text(json.dumps(reg88) + "\n", encoding="utf-8")
+py("cotizar", "8-8-COT26"); r9 = py("aprobar", "8-8-COT26")
+ver(not guardado()["confirmado"] and r9.returncode != 0, "si cambia la cantidad hay que volver a confirmar")
+txt88 = sistema.mensaje_confirmar_stock({"comuna": "Viña"}, "X", [{"sku": "A", "cantidad": 12000, "costo_unit": 28.9}],
+                                        [{"sku": "A", "producto": "Set (tenedor, cuchillo)", "fecha_costo": "2026-12-19"}])
+ver("- Set (tenedor, cuchillo): 12.000 u (su precio $28,90 neto del 2026-12-19)" in txt88, "el mensaje muestra bien producto, cantidad y precio")
+
 print("12. Tiers de margen y flete dedicado")
 ver(sistema.tier_de(1499999) == (1, 0.25) and sistema.tier_de(1500000) == (2, 0.20), "Tier 1 hasta $1.499.999 (25%), Tier 2 desde $1.500.000 (20%)")
 ver(sistema.precio_unitario(100, 0, 0.20, 0.20) == 120, "Tier 2: costo $100 → $120")

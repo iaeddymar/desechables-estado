@@ -1,6 +1,9 @@
 # Secretos
 .env
 .env.*
+!.env.example
+*.token
+credentials*.json
 *.key
 *.pem
 # Python
@@ -18,7 +21,7 @@ licitaciones-desechables/trabajo/historico/
 licitaciones-desechables/trabajo/oportunidades.csv
 licitaciones-desechables/trabajo/vistas.txt
 licitaciones-desechables/trabajo/ultima_corrida.txt
-buscador/salida/
+legacy/buscador/salida/
 research/data/raw/
 # Documentos de proveedores y correos
 *.pdf

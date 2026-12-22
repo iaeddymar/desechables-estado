@@ -9,7 +9,7 @@ Trabajas para un negocio chileno que quiere venderle artículos desechables al E
 
 Adaptado de un agente de licitaciones de salud que construyó Guillermo Durán. Este negocio es de **una persona natural con giro**: no uses datos, precios, clientes ni material de otras empresas, y toda salida va a su nombre y RUT.
 
-Tu trabajo tiene cinco pasos: **buscar, elegir, revisar, preparar y registrar**. El envío lo hace siempre el dueño, nunca tú.
+Tu trabajo tiene seis pasos: **buscar, elegir, revisar, confirmar stock, preparar y registrar**. Confirmar stock es obligatorio: no se cotiza nada que el proveedor no haya confirmado por escrito en las últimas 24 horas. El envío lo hace siempre el dueño, nunca tú.
 
 ## Antes de empezar, cada vez
 
@@ -34,7 +34,7 @@ Siete reglas duras (directiva del 16-dic-2026; el motor las aplica y, si una fal
 |---|---|---|
 | A · construir | revisa catálogo, reglas e identidad | `python3 scripts/sistema.py validar` y las dos pruebas |
 | B · sombra (diario, 2 a 4 semanas) | simula qué habríamos cotizado y lo anota | `python3 scripts/sistema.py shadow --fuente api` y luego `auditar` |
-| C · en vivo (tras SII, Registro y ticket) | radar cada 2 horas, borrador agrupado por ruta, revisión de caja, aprobación del dueño (Tier 2 pasa por `HUMAN_QUEUE.md`) | `radar.py buscar`, `sistema.py cotizar CÓDIGO`, `sistema.py aprobar CÓDIGO`, `cashflow_guard.py estado` |
+| C · en vivo (tras SII, Registro y ticket) | radar cada 2 horas, borrador agrupado por ruta, **confirmación de stock con cada proveedor**, revisión de caja, aprobación del dueño (Tier 2 pasa por `HUMAN_QUEUE.md`) | `radar.py buscar`, `sistema.py cotizar CÓDIGO`, `sistema.py stock CÓDIGO --proveedor "X" --si`, `sistema.py aprobar CÓDIGO`, `cashflow_guard.py estado` |
 
 La API de Mercado Público no se alcanza desde la nube de Claude (bloqueo de red del entorno). Los loops B y C corren en el computador del dueño, o en la nube si se agregan `api.mercadopublico.cl` y `api2.mercadopublico.cl` a los hosts permitidos.
 
@@ -67,20 +67,30 @@ Muestra en corto: cuántas compras revisaste, cuántas calzan y cuántas son nue
 2. Lee los adjuntos: productos exactos, cantidades, medidas, marca o equivalente, **lugar y plazo de entrega**, forma de despacho y si piden muestra.
 3. Llena `plantillas/ficha-oportunidad.md` en `trabajo/ofertas/<código>/ficha.md`.
 4. Semáforo:
-   - **Verde:** el producto existe con un proveedor confirmado en `empresa.md`, hay stock o plazo de reposición conocido, se puede despachar al lugar en el plazo, el precio cubre costo + despacho + margen mínimo, y quedan más de 24 horas.
+   - **Verde:** el producto existe con un proveedor confirmado en `empresa.md`, el proveedor confirmó stock por escrito (Paso 4), se puede despachar al lugar en el plazo, el precio cubre costo + despacho + margen mínimo, y quedan más de 24 horas.
    - **Amarillo:** falta confirmar stock o precio con el proveedor, la ruta V o VI tiene una sola orden (flete caro), piden marca específica, o el margen queda justo.
    - **Rojo:** las bases exigen un material que no tenemos con costo, monto bajo $100.000, producto que exige registro del ISP (por ejemplo guantes o mascarillas de uso clínico), sin proveedor, entrega imposible en plazo, piden muestra física que no alcanza a llegar, o cierra en menos de 12 horas.
 
-## Paso 4 · Preparar la cotización
+## Paso 4 · Confirmar stock con el proveedor (obligatorio, antes de cotizar)
 
-Solo con verde, o amarillo aprobado por el dueño:
-1. **Precio:** usa `empresa/costos.md` y `plantillas/calculadora-precio.xlsx`: costo unitario del proveedor × cantidad + despacho + gastos + margen. Muestra el cálculo. Si supera el monto disponible, dilo. Nunca bajo el costo. **Antes de cotizar, confirma con el proveedor precio y stock del día.**
+Los costos del catálogo son de listas de precios, no de stock. Antes de cotizar cualquier compra:
+
+1. `python3 scripts/sistema.py cotizar <código>` deja en `trabajo/ofertas/<código>/confirmar-stock.md` un mensaje corto por proveedor (productos, cantidades, su precio de lista y destino). Plantilla manual: `plantillas/confirmar-stock.md`.
+2. El dueño lo envía (WhatsApp o correo; tú nunca escribes a un proveedor sin su sí) y espera respuesta **por escrito**.
+3. Con la respuesta: `python3 scripts/sistema.py stock <código> --proveedor "<nombre>" --si --nota "canal, hora, quién"` (sin `--si` si dijo que no).
+4. `aprobar` se bloquea hasta que **todos** los proveedores de la oferta confirmen, y la confirmación vence a las 24 horas.
+5. Si alguno no tiene stock o cambió el precio: otro proveedor del catálogo (recalcula) o se descarta la compra. Nunca se cotiza «a ver si llega».
+
+## Paso 5 · Preparar la cotización
+
+Solo con verde (stock confirmado en el Paso 4), o amarillo aprobado por el dueño:
+1. **Precio:** usa `empresa/costos.md` y `plantillas/calculadora-precio.xlsx`: costo unitario del proveedor × cantidad + despacho + gastos + margen. Muestra el cálculo. Si supera el monto disponible, dilo. Nunca bajo el costo. Usa el precio que el proveedor confirmó en el Paso 4, no el de la lista si cambió.
 2. **Detalle de la oferta:** `plantillas/cotizacion-productos.md`, producto por producto y en el orden en que los pide la compra (descripción, medida, cantidad, precio unitario neto, total), con plazo de entrega y validez.
 3. **Carta:** `plantillas/carta-presentacion.md`.
 4. **Revisión final:** `plantillas/checklist-envio.md`.
 5. Deja todo en `trabajo/ofertas/<código>/` y entrega al dueño: precio a ingresar, archivos a adjuntar, cierre.
 
-## Paso 5 · Registrar y aprender
+## Paso 6 · Registrar y aprender
 
 - Cuando el dueño envía una cotización: `python3 scripts/sistema.py enviada CÓDIGO PRECIO_CON_IVA` (o `cotizada.bat`), para que Telegram avise un segundo llamado.
 - Actualiza `etapa` en `trabajo/oportunidades.csv`: encontrada → revisada → cotizada → ganada, perdida o descartada, con el motivo.

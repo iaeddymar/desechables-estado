@@ -2,7 +2,7 @@
 """Pruebas del motor (sin internet): reglas duras, Ley de plásticos, rutas, precio, modo sombra,
 auditoría, identidad y borrador de cotización. Todo con órdenes ficticias.
 Uso: python3 pruebas/prueba_sistema.py"""
-import contextlib, datetime as dt, io, json, pathlib, sys, tempfile
+import atexit, contextlib, datetime as dt, io, json, pathlib, shutil, sys, tempfile
 
 AQUI = pathlib.Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -27,6 +27,7 @@ def op(**k):
 
 
 TMP = pathlib.Path(tempfile.mkdtemp())
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)   # no dejar copias del proyecto en la carpeta temporal
 CAT = TMP / "catalogo.csv"
 CAT.write_text(
     "sku,producto,palabras,material,certificacion,proveedor,unidades_caja,costo_neto_unitario,estado_costo,fecha_costo,costo_referencia,fuente_referencia,peso_caja_kg,volumen_caja_m3,ofertable,nota\n"
@@ -345,7 +346,8 @@ ver((sistema.sku_de_oc("Vaso de papel 8 oz caja 1000", cat_real) or {}).get("sku
 
 print("11. Candado en vivo: no se aprueba con costos sin confirmar")
 import subprocess, shutil
-sb = TMP / "sandbox"; shutil.copytree(RAIZ, sb, ignore=shutil.ignore_patterns("__pycache__", "trabajo", ".git"))
+sb = TMP / "sandbox"; shutil.copytree(RAIZ, sb, ignore=shutil.ignore_patterns("__pycache__", "trabajo", ".git", ".env"))
+ver(not (sb / ".env").exists(), "la copia de prueba no lleva el archivo de claves")
 (sb / "SHADOW_LOG.jsonl").write_text(json.dumps({**sim_fr, "codigo": "7-7-COT26", "fuente_flete": "supuesto",
     "lineas": [dict(l, fuente_costo="referencia sin confirmar", material="papel", total=1) for l in sim_fr["lineas"]]}) + "\n", encoding="utf-8")
 r1 = subprocess.run([sys.executable, str(sb / "scripts" / "sistema.py"), "cotizar", "7-7-COT26"], capture_output=True, text=True)

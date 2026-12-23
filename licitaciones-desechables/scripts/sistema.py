@@ -1174,10 +1174,12 @@ def estado_stock(ap, ahora=None):
 
 
 def cantidades(lineas):
-    """{sku: cantidad} de un proveedor: si cambia, la confirmación anterior ya no sirve."""
+    """{"SKU a $costo": cantidad} de un proveedor: si cambia algo (también el precio), la confirmación anterior ya no sirve.
+    La clave es texto porque se guarda en STATE.json, y JSON no admite tuplas como clave."""
     r = {}
     for l in lineas:
-        r[l["sku"]] = r.get(l["sku"], 0) + l["cantidad"]
+        k = f"{l['sku']} a ${l.get('costo_unit') or 0:.4f}"
+        r[k] = r.get(k, 0) + l["cantidad"]
     return r
 
 
@@ -1307,7 +1309,7 @@ def cmd_cotizar(a):
     st = leer_estado()
     previo = (st.get("aprobaciones") or {}).get(a.codigo, {}).get("stock") or {}
     stock = {}
-    for p, ls in grupos.items():   # la confirmación se conserva solo si se piden los mismos productos y cantidades
+    for p, ls in grupos.items():   # la confirmación se conserva solo si no cambian productos, cantidades ni precios
         cant = cantidades(ls)
         stock[p] = previo[p] if previo.get(p, {}).get("cantidades") == cant else {"confirmado": False, "cantidades": cant}
     confirmado = all(l.get("fuente_costo") == "confirmado" for l in reg["lineas"]) and not reg.get("faltan") \
@@ -1425,7 +1427,9 @@ def main():
     c = sub.add_parser("cotizar"); c.add_argument("codigo")
     k = sub.add_parser("stock", help="anota que el proveedor confirmó (o no) stock y precio para una oferta")
     k.add_argument("codigo"); k.add_argument("--proveedor", required=True)
-    k.add_argument("--si", action="store_true", help="confirmó stock y precio (sin esta opción se anota que NO)")
+    g = k.add_mutually_exclusive_group(required=True)   # olvidar la opción da error, no borra una confirmación
+    g.add_argument("--si", dest="si", action="store_true", help="confirmó stock y precio")
+    g.add_argument("--no", dest="si", action="store_false", help="no tiene stock o no confirmó")
     k.add_argument("--nota", default="")
     p = sub.add_parser("aprobar"); p.add_argument("codigo")
     e = sub.add_parser("enviada", help="anota una cotización ya enviada"); e.add_argument("codigo"); e.add_argument("precio", help="total con IVA")

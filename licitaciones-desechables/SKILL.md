@@ -77,8 +77,8 @@ Los costos del catálogo son de listas de precios, no de stock. Antes de cotizar
 
 1. `python3 scripts/sistema.py cotizar <código>` deja en `trabajo/ofertas/<código>/confirmar-stock.md` un mensaje corto por proveedor (productos, cantidades, su precio de lista y destino). Plantilla manual: `plantillas/confirmar-stock.md`.
 2. El dueño lo envía (WhatsApp o correo; tú nunca escribes a un proveedor sin su sí) y espera respuesta **por escrito**.
-3. Con la respuesta: `python3 scripts/sistema.py stock <código> --proveedor "<nombre>" --si --nota "canal, hora, quién"` (sin `--si` si dijo que no).
-4. `aprobar` se bloquea hasta que **todos** los proveedores de la oferta confirmen, y la confirmación vence a las 24 horas.
+3. Con la respuesta: `python3 scripts/sistema.py stock <código> --proveedor "<nombre>" --si --nota "canal, hora, quién"` (`--no` en vez de `--si` si dijo que no).
+4. `aprobar` se bloquea hasta que **todos** los proveedores de la oferta confirmen, y la confirmación vence a las 24 horas o si cambian los productos, las cantidades o el precio.
 5. Si alguno no tiene stock o cambió el precio: otro proveedor del catálogo (recalcula) o se descarta la compra. Nunca se cotiza «a ver si llega».
 
 ## Paso 5 · Preparar la cotización

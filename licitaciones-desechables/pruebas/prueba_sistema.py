@@ -369,7 +369,7 @@ ver(r1.returncode == 0 and msg.exists() and "Junaplas" in msg.read_text(encoding
 ver(r2.returncode != 0 and "stock" in (r2.stderr + r2.stdout), "aprobar se bloquea sin confirmación de stock")
 r3 = py("stock", "8-8-COT26", "--proveedor", "Otro", "--si")
 ver(r3.returncode != 0, "no acepta un proveedor que no está en la oferta")
-r4 = py("stock", "8-8-COT26", "--proveedor", "Junaplas"); r5 = py("aprobar", "8-8-COT26")
+r4 = py("stock", "8-8-COT26", "--proveedor", "Junaplas", "--no"); r5 = py("aprobar", "8-8-COT26")
 ver(r4.returncode == 0 and r5.returncode != 0, "si el proveedor dice que no hay stock, sigue bloqueada")
 r6 = py("stock", "8-8-COT26", "--proveedor", "Junaplas", "--si", "--nota", "WA prueba"); r7 = py("aprobar", "8-8-COT26")
 ver(r6.returncode == 0 and r7.returncode == 0 and "Aprobada" in r7.stdout, "con el sí del proveedor, se aprueba")
@@ -379,11 +379,19 @@ ver(not sistema.estado_stock(vencido, dt.datetime(2026, 1, 2, 10, 1))[0] and sis
 r8 = py("cotizar", "8-8-COT26")
 guardado = lambda: json.loads((sb / "STATE.json").read_text(encoding="utf-8"))["aprobaciones"]["8-8-COT26"]["stock"]["Junaplas"]
 ver(r8.returncode == 0 and guardado()["confirmado"], "repetir cotizar con lo mismo conserva la confirmación")
+r8b = py("stock", "8-8-COT26", "--proveedor", "Junaplas"); r8c = py("stock", "8-8-COT26", "--proveedor", "Junaplas", "--si", "--no")
+ver(r8b.returncode != 0 and r8c.returncode != 0 and guardado()["confirmado"], "stock sin --si ni --no (o con ambos) da error y no borra la confirmación")
 reg88 = json.loads((sb / "SHADOW_LOG.jsonl").read_text(encoding="utf-8"))
 reg88["lineas"][0]["cantidad"] *= 2
 (sb / "SHADOW_LOG.jsonl").write_text(json.dumps(reg88) + "\n", encoding="utf-8")
 py("cotizar", "8-8-COT26"); r9 = py("aprobar", "8-8-COT26")
 ver(not guardado()["confirmado"] and r9.returncode != 0, "si cambia la cantidad hay que volver a confirmar")
+py("stock", "8-8-COT26", "--proveedor", "Junaplas", "--si"); py("cotizar", "8-8-COT26")
+antes = guardado()["confirmado"]
+reg88["lineas"][0]["costo_unit"] += 1
+(sb / "SHADOW_LOG.jsonl").write_text(json.dumps(reg88) + "\n", encoding="utf-8")
+py("cotizar", "8-8-COT26"); r10 = py("aprobar", "8-8-COT26")
+ver(antes and not guardado()["confirmado"] and r10.returncode != 0, "si cambia el precio del proveedor hay que volver a confirmar")
 txt88 = sistema.mensaje_confirmar_stock({"comuna": "Viña"}, "X", [{"sku": "A", "cantidad": 12000, "costo_unit": 28.9}],
                                         [{"sku": "A", "producto": "Set (tenedor, cuchillo)", "fecha_costo": "2026-12-19"}])
 ver("- Set (tenedor, cuchillo): 12.000 u (su precio $28,90 neto del 2026-12-19)" in txt88, "el mensaje muestra bien producto, cantidad y precio")

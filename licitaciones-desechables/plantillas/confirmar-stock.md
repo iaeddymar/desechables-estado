@@ -27,6 +27,6 @@ Asunto si va por correo: `Confirmar stock: {producto principal}`.
 |---|---|
 | Sí hay stock, mismo precio | `python3 scripts/sistema.py stock {código} --proveedor "{proveedor}" --si --nota "WA 10:15"` |
 | Sí hay stock, otro precio | Actualizar `CATALOGO_COSTOS.csv`, volver a correr `cotizar` y registrar el sí |
-| No hay stock / no responde antes del cierre menos 2 horas | `stock ... ` sin `--si`; probar con el proveedor alternativo de `informes/lista-final-proveedores-2026-12-21.md` o descartar |
+| No hay stock / no responde antes del cierre menos 2 horas | `stock ... --no`; probar con el proveedor alternativo de `informes/lista-final-proveedores-2026-12-21.md` o descartar |
 
 La confirmación vale 24 horas. Guardar captura o correo de la respuesta en `trabajo/ofertas/{código}/`.

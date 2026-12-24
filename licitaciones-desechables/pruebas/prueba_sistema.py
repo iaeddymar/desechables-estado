@@ -494,6 +494,24 @@ ver(r["precio_sugerido"] is None and r.get("bloqueo_objetivo") == "el Estado pag
 ver(r["precio_simulado"] >= r["piso_margen"], "bloqueada pero nunca bajo el piso")
 objetivo.DB_F = db_orig
 
+print("15b. Oferta parcial: el presupuesto completo no es referencia de precio")
+parcial = dict(calvo, codigo="2301-1-COT26", productos_solicitados=[{"nombre": "Vaso desechable 200 cc", "cantidad": 5000}, {"nombre": "Lavadora industrial", "cantidad": 1}])
+def simula(p):
+    sistema._FILAS_UNIT.clear()
+    return sistema.simular([sistema._detalle_a_op(p)], cat, json.loads(json.dumps(ST)), "vivo")[0]
+r = simula(parcial)
+ver(r["resultado"] == "cotizable_parcial" and r["precio_objetivo"] is None and r["precio_sugerido"] is None
+    and r["bloqueo_objetivo"] == sistema.PARCIAL_SIN_HISTORICO, "parcial sin histórico: sin objetivo, revisar a mano")
+ver(r["piso_margen"] <= r["precio_simulado"] < r["piso_margen"] * 1.05, f"parcial sin histórico: queda en el piso de margen, no cerca del presupuesto (${r['precio_simulado']:,})".replace(",", "."))
+ver(r["puntaje_detalle"]["margen"] == 0 and "sin referencia" in sistema.linea_objetivo(r) and "revisar a mano" in sistema.borrador_cotizacion(r), "no suma puntaje de margen y el borrador lo dice")
+c = simula(calvo)
+ver(c["precio_objetivo"] and c["precio_sugerido"] and not c.get("bloqueo_objetivo"), "la compra completa sin histórico sigue usando el presupuesto")
+objetivo.DB_F = TMP / "unit52.db"
+r = simula(parcial)
+ver(r["precio_sugerido"] == 252200 and r["precio_simulado"] <= 252200 and not r.get("bloqueo_objetivo"), "parcial con histórico: precio por unidad × cantidad")
+objetivo.DB_F = db_orig
+sistema._FILAS_UNIT.clear()
+
 print("16. Tope de vaso solo con vasos comparables (papel 6-9 oz para VAS-PAP-08)")
 pu = lambda prod, esp, precio, um="Unidad", cant=None: sistema.precio_unit_item(
     {"producto": prod, "especificacion": esp, "unidad": um, "precio_unit_neto": precio, "cantidad": cant}, cat_real)

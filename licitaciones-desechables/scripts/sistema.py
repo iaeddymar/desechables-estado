@@ -591,6 +591,7 @@ def simular(ops, catalogo, st, modo="shadow"):
 _FILAS_UNIT = {}
 VENTANA_TOPE_DIAS = 90   # precios ganadores de los últimos 90 días de la base
 TOPE_MERCADO = 0.97      # tope = precio ganador histórico × cantidad × 0,97
+PARCIAL_SIN_HISTORICO = "oferta parcial sin precio histórico por producto: revisar a mano"
 
 
 def filas_unitarias(catalogo, db_path=None):
@@ -645,7 +646,8 @@ def tope_unitario(o, catalogo, db_path=None):
 
 
 def aplicar_objetivo(o, ruta, otra_en_ruta, catalogo=None):
-    """Puntaje y precio objetivo del playbook, con tope por precio unitario histórico. Lleva el precio al sugerido; nunca bajo el piso."""
+    """Puntaje y precio objetivo del playbook, con tope por precio unitario histórico. Lleva el precio al sugerido; nunca bajo el piso.
+    Una oferta parcial sin precio histórico de sus productos no tiene objetivo: el presupuesto es de la compra completa."""
     if not o.get("monto"):
         return {}
     flete = o.get("flete_asignado") or 0
@@ -656,10 +658,13 @@ def aplicar_objetivo(o, ruta, otra_en_ruta, catalogo=None):
     lineas = o.get("lineas") or []
     calce = "falta" if o.get("faltan") else "confirmado" if all(l.get("fuente_costo") == "confirmado" for l in lineas) else "referencia"
     tope, fuente_tope = tope_unitario(o, catalogo or []) if lineas else (None, "sin líneas")
+    sin_ref = bool(o.get("faltan")) and tope is None
     techo, fuente_techo, previo = analisis.techo(o)     # lo que ganó antes en el mismo organismo (o papel por metro)
     if techo is not None and (tope is None or techo < tope):
         tope, fuente_tope = techo, fuente_techo
     holgura = round(min(r["objetivo"], tope) / r["piso"], 3) if tope is not None and r["objetivo"] and r["piso"] else r["holgura"]
+    if sin_ref:
+        holgura = None
     total, detalle, decision = objetivo.puntaje(holgura, n, calce, ruta, otra_en_ruta, o.get("segmento"),
                                                 bool(o.get("prioritario")), o.get("plazo_entrega"))
     sug, regla, bloqueo = r["sugerido"], o["precio_total_neto"], None
@@ -672,6 +677,8 @@ def aplicar_objetivo(o, ruta, otra_en_ruta, catalogo=None):
             sug, bloqueo = None, "el Estado paga por unidad menos que nuestro piso"
         elif sug:
             sug = min(sug, tope)
+    if sin_ref:                 # el precio queda en (costo + flete) × margen, sin acercarlo al presupuesto
+        sug, bloqueo = None, bloqueo or PARCIAL_SIN_HISTORICO
     if sug and regla > 0 and sug != regla:
         f = sug / regla
         flete_unit = (o.get("flete_asignado") or 0) / (sum(l["cantidad"] for l in lineas) or 1)
@@ -682,6 +689,8 @@ def aplicar_objetivo(o, ruta, otra_en_ruta, catalogo=None):
         o["precio_total_neto"] = sum(l["total"] for l in lineas)
         o["cabe_presupuesto"] = o["precio_total_neto"] * IVA <= o["monto"]
     obj = min(r["objetivo"], tope) if tope is not None and r["objetivo"] else r["objetivo"]   # tope por mercado
+    if sin_ref:
+        obj, r["fuente_objetivo"], r["motivo"] = None, "sin referencia", PARCIAL_SIN_HISTORICO
     out = {"oferentes_esperados": n, "fuente_oferentes": fuente_n, "precio_objetivo": obj, "fuente_objetivo": r["fuente_objetivo"], "razon_historica": razon, "piso_margen": r["piso"],
            "precio_sugerido": sug, "tope_unitario": tope, "fuente_tope": fuente_tope, "puntaje": total, "puntaje_detalle": detalle, "decision": decision, "motivo_objetivo": r["motivo"]}
     if bloqueo:
@@ -1080,7 +1089,7 @@ def linea_objetivo(reg):
     if reg.get("puntaje") is None:
         return "- Puntaje: sin presupuesto, no se calcula"
     return (f"- **Puntaje {reg['puntaje']}/100 ({reg['decision']})** · oferentes esperados {reg['oferentes_esperados']} ({reg['fuente_oferentes']}) · "
-            f"precio objetivo {pesos(reg['precio_objetivo'])} · piso de margen {pesos(reg['piso_margen'])} · "
+            f"precio objetivo {pesos(reg['precio_objetivo']) if reg['precio_objetivo'] is not None else 'sin referencia'} · piso de margen {pesos(reg['piso_margen'])} · "
             f"tope por precio unitario histórico {pesos(reg['tope_unitario']) + ' (' + reg['fuente_tope'] + ')' if reg.get('tope_unitario') is not None else 'no aplica (' + str(reg.get('fuente_tope')) + ')'} · "
             f"precio sugerido {pesos(reg['precio_sugerido']) if reg.get('precio_sugerido') else '— (' + (reg.get('bloqueo_objetivo') or reg.get('motivo_objetivo', '')) + ')'}")
 

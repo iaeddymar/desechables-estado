@@ -503,6 +503,12 @@ r = simula(parcial)
 ver(r["resultado"] == "cotizable_parcial" and r["precio_objetivo"] is None and r["precio_sugerido"] is None
     and r["bloqueo_objetivo"] == sistema.PARCIAL_SIN_HISTORICO, "parcial sin histórico: sin objetivo, revisar a mano")
 ver(r["piso_margen"] <= r["precio_simulado"] < r["piso_margen"] * 1.05, f"parcial sin histórico: queda en el piso de margen, no cerca del presupuesto (${r['precio_simulado']:,})".replace(",", "."))
+unidades = sum(l["cantidad"] for l in r["lineas"])
+flete_unit = r["flete_asignado"] / unidades
+ver(r["precio_simulado"] == sum(l["precio_unit"] * l["cantidad"] for l in r["lineas"])
+    and all(l["precio_unit"] == sistema.precio_unitario(l["costo_unit"], flete_unit, 0.25, 0.25) for l in r["lineas"])
+    and r["precio_objetivo"] is None and r["precio_sugerido"] is None,
+    f"parcial sin histórico: precio_total_neto queda en el piso por unidad (${r['precio_simulado']:,}), sin_ref".replace(",", "."))
 ver(r["puntaje_detalle"]["margen"] == 0 and "sin referencia" in sistema.linea_objetivo(r) and "revisar a mano" in sistema.borrador_cotizacion(r), "no suma puntaje de margen y el borrador lo dice")
 c = simula(calvo)
 ver(c["precio_objetivo"] and c["precio_sugerido"] and not c.get("bloqueo_objetivo"), "la compra completa sin histórico sigue usando el presupuesto")

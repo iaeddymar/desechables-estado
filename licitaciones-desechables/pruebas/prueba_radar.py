@@ -90,5 +90,9 @@ radar.cargar_categorias()
 ver(radar.clasificar("Ollas para casino")[0] is None, "sin la opción: «Ollas para casino» no calza")
 ver(radar.clasificar("Vasos desechables")[0] == "Desechables de alimentación", "sin la opción: «Vasos desechables» calza")
 
+ver(radar.celda_objetivo({"puntaje": 58, "decision": "revisar", "oferentes_esperados": 4, "fuente_oferentes": "playbook",
+                          "precio_objetivo": None, "precio_sugerido": None, "piso_margen": 140000, "tope_unitario": None})
+    .endswith("obj. sin referencia · piso $140.000 · tope — · sug. a mano"), "celda_objetivo con precio_objetivo=None muestra «sin referencia»")
+
 print("\n" + ("Todo bien." if not fallas else f"{fallas} fallas."))
 sys.exit(1 if fallas else 0)

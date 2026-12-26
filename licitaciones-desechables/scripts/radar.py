@@ -389,9 +389,10 @@ def objetivos_shadow(path=None):
 def celda_objetivo(r):
     if not r:
         return "—"
-    sug = pesos(r["precio_sugerido"]) if r.get("precio_sugerido") else "a mano" if r["precio_objetivo"] is None else "no alcanza"
+    obj = pesos(r["precio_objetivo"]) if r.get("precio_objetivo") is not None else "sin referencia"
+    sug = pesos(r["precio_sugerido"]) if r.get("precio_sugerido") else "a mano" if r.get("precio_objetivo") is None else "no alcanza"
     return (f"{r['puntaje']}/100 ({r['decision']}) · {r['oferentes_esperados']} oferentes ({celda(r['fuente_oferentes'], 30)}) · "
-            f"obj. {pesos(r['precio_objetivo'])} · piso {pesos(r['piso_margen'])} · tope {pesos(r['tope_unitario']) if r.get('tope_unitario') is not None else '—'} · sug. {sug}")
+            f"obj. {obj} · piso {pesos(r['piso_margen'])} · tope {pesos(r['tope_unitario']) if r.get('tope_unitario') is not None else '—'} · sug. {sug}")
 
 
 def informe(ops, descartadas, fuente, ahora, vistas, objetivos=None, caras=()):

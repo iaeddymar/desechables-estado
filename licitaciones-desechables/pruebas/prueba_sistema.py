@@ -359,9 +359,23 @@ ver(any(s["sku"] == "CUB-MAD-KIT" and s["costo_referencia"] == 109.5 for s in ca
     "catálogo con referencias de proveedores; todo costo confirmado trae valor y fecha")
 
 print("11b. Candado de stock: no se aprueba sin que el proveedor confirme stock")
-(sb / "SHADOW_LOG.jsonl").write_text(json.dumps({**sim_fr, "codigo": "8-8-COT26", "fuente_flete": "confirmado", "cabe_presupuesto": True,
+import csv
+cat_f = sb / "CATALOGO_COSTOS.csv"
+def precio_cat(sku, costo):
+    with open(cat_f, encoding="utf-8", newline="") as f:
+        rd = csv.DictReader(f); campos, filas = rd.fieldnames, list(rd)
+    for x in filas:
+        if x["sku"] == sku:
+            x.update(estado_costo="confirmado", costo_neto_unitario=str(costo))
+    with open(cat_f, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, campos); w.writeheader(); w.writerows(filas)
+REALES = {"T-VAS": "VAS-PAP-12", "T-MAD": "CUB-MAD-TEN"}   # productos del catálogo, para comparar precios
+sim_st = dict(sim_fr, lineas=[dict(l, sku=REALES[l["sku"]]) for l in sim_fr["lineas"]])
+for l in sim_st["lineas"]:
+    precio_cat(l["sku"], l["costo_unit"])
+(sb / "SHADOW_LOG.jsonl").write_text(json.dumps({**sim_st, "codigo": "8-8-COT26", "fuente_flete": "confirmado", "cabe_presupuesto": True,
     "faltan": [], "costo_total": 1000, "utilidad": 250,
-    "lineas": [dict(l, fuente_costo="confirmado", material="papel", total=1, proveedor="Junaplas") for l in sim_fr["lineas"]]}) + "\n", encoding="utf-8")
+    "lineas": [dict(l, fuente_costo="confirmado", material="papel", total=1, proveedor="Junaplas") for l in sim_st["lineas"]]}) + "\n", encoding="utf-8")
 py = lambda *x: subprocess.run([sys.executable, str(sb / "scripts" / "sistema.py"), *x], capture_output=True, text=True)
 r1 = py("cotizar", "8-8-COT26"); r2 = py("aprobar", "8-8-COT26")
 msg = (sb / "trabajo" / "ofertas" / "8-8-COT26" / "confirmar-stock.md")
@@ -392,6 +406,26 @@ reg88["lineas"][0]["costo_unit"] += 1
 (sb / "SHADOW_LOG.jsonl").write_text(json.dumps(reg88) + "\n", encoding="utf-8")
 py("cotizar", "8-8-COT26"); r10 = py("aprobar", "8-8-COT26")
 ver(antes and not guardado()["confirmado"] and r10.returncode != 0, "si cambia el precio del proveedor hay que volver a confirmar")
+l0 = reg88["lineas"][0]
+for l in reg88["lineas"]:
+    precio_cat(l["sku"], l["costo_unit"])
+py("cotizar", "8-8-COT26"); r11 = py("stock", "8-8-COT26", "--proveedor", "Junaplas", "--si"); r12 = py("aprobar", "8-8-COT26")
+ver("Todos los proveedores confirmaron" in r11.stdout and r12.returncode == 0, "con el catálogo al día, se aprueba")
+precio_cat(l0["sku"], l0["costo_unit"] + 2); r13 = py("aprobar", "8-8-COT26"); r14 = py("cotizar", "8-8-COT26")
+ver(r13.returncode != 0 and "cambió el catálogo" in r13.stderr and l0["sku"] in r13.stderr, "un cambio de precio en el catálogo anula la confirmación al instante")
+ver("precios viejos" in r14.stdout, "cotizar avisa que el borrador quedó con precios viejos")
+precio_cat(l0["sku"], l0["costo_unit"])
+ver(sistema.cambios_catalogo({"VIEJO": 3}, []) and sistema.cambios_catalogo({"X a $5.0000": 1}, []), "confirmación sin precio, o producto fuera del catálogo: no vale")
+
+st_stock = lambda *x: py("stock", "8-8-COT26", "--proveedor", "Junaplas", *x)
+r15 = st_stock("--si", "--vigencia-horas", "72"); r16 = st_stock("--no", "--vigencia-horas", "12"); r17 = st_stock("--si", "--vigencia-horas", "169", "--nota", "x")
+ver(all(r.returncode != 0 for r in (r15, r16, r17)) and guardado()["vigencia_horas"] == 24, "plazo sin nota, con --no o de más de 7 días: error y no cambia nada")
+r18 = st_stock("--si", "--vigencia-horas", "72", "--nota", "correo: hasta el viernes")
+ver(r18.returncode == 0 and guardado()["vigencia_horas"] == 72, "guarda el plazo que dio el proveedor")
+largo = {"stock": {"J": {"confirmado": True, "fecha": "2026-01-01 10:00", "vigencia_horas": 72}}}
+ver(sistema.estado_stock(largo, dt.datetime(2026, 1, 4, 9, 59))[0] and not sistema.estado_stock(largo, dt.datetime(2026, 1, 4, 10, 1))[0], "72 horas vencen a las 72 horas")
+st_stock("--si")
+ver(guardado()["vigencia_horas"] == 24, "una confirmación nueva sin plazo vuelve a 24 horas")
 txt88 = sistema.mensaje_confirmar_stock({"comuna": "Viña"}, "X", [{"sku": "A", "cantidad": 12000, "costo_unit": 28.9}],
                                         [{"sku": "A", "producto": "Set (tenedor, cuchillo)", "fecha_costo": "2026-12-19"}])
 ver("- Set (tenedor, cuchillo): 12.000 u (su precio $28,90 neto del 2026-12-19)" in txt88, "el mensaje muestra bien producto, cantidad y precio")

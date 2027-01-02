@@ -32,6 +32,7 @@ TIER2_DESDE = 1_500_000
 MARGEN_MINIMO = 0.25            # Tier 1
 MARGEN_MINIMO_TIER2 = 0.20      # Tier 2: volumen, flete dedicado
 STOCK_VIGENCIA_HORAS = 24       # la confirmación de stock del proveedor vale un día
+STOCK_VIGENCIA_MAX = 168        # salvo que el proveedor dé por escrito otro plazo (--vigencia-horas), hasta 7 días
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import cashflow_guard  # noqa: E402  tope de capital de trabajo $30.000.000
 import objetivo  # noqa: E402  puntaje 0-100 y precio objetivo (playbook 05)
@@ -1156,15 +1157,33 @@ def mensaje_confirmar_stock(reg, proveedor, lineas, catalogo=None):
         *items,
         "",
         f"Sería para entregar en {destino} dentro de los próximos días hábiles. "
-        "¿Tienen stock hoy y se mantiene el precio? Si pueden responderme hoy, mejor.",
+        "¿Tienen stock hoy y se mantiene el precio? ¿Hasta cuándo me los mantienen? Si pueden responderme hoy, mejor.",
         "",
         "Muchas gracias,",
         "Edison Marchant",
     ])
 
 
-def estado_stock(ap, ahora=None):
-    """Devuelve (ok, faltan): ok si todos los proveedores confirmaron stock dentro de la vigencia."""
+RECALCULAR = "Corre `shadow --dias 7 --max-paginas 40`, luego `cotizar`, y vuelve a confirmar"
+
+
+def cambios_catalogo(cant, catalogo):
+    """SKU cuyo precio en el catálogo ya no es el que se le preguntó al proveedor. `cant` viene de cantidades()."""
+    info = {s["sku"]: s for s in catalogo}
+    r = []
+    for k in cant or {}:
+        sku, _, antes = k.rpartition(" a $")
+        if not sku:      # formato anterior, sin precio: no se puede comprobar
+            r.append(f"{k} sin precio anotado"); continue
+        hoy = costo_usable(info.get(sku, {}), "shadow")[0]
+        if f"{hoy or 0:.4f}" != antes:
+            r.append(f"{sku} pasó de ${float(antes):g} a " + (f"${hoy:g}" if hoy else "sin precio"))
+    return r
+
+
+def estado_stock(ap, ahora=None, catalogo=None):
+    """Devuelve (ok, faltan): ok si todos los proveedores confirmaron stock dentro de la vigencia.
+    Con `catalogo`, también exige que los precios confirmados sean los del catálogo de ahora."""
     ahora = ahora or dt.datetime.now()
     faltan = []
     for p, c in (ap.get("stock") or {}).items():
@@ -1175,8 +1194,13 @@ def estado_stock(ap, ahora=None):
             f = dt.datetime.strptime(c["fecha"], "%Y-%m-%d %H:%M")
         except (KeyError, ValueError):
             faltan.append(f"{p}: fecha inválida"); continue
-        if (ahora - f).total_seconds() > STOCK_VIGENCIA_HORAS * 3600:
-            faltan.append(f"{p}: confirmación vencida ({c['fecha']}), volver a preguntar")
+        horas = c.get("vigencia_horas") or STOCK_VIGENCIA_HORAS
+        if (ahora - f).total_seconds() > horas * 3600:
+            faltan.append(f"{p}: confirmación vencida ({c['fecha']}, valía {horas} h), volver a preguntar")
+        if catalogo is not None:
+            cambios = cambios_catalogo(c.get("cantidades"), catalogo)
+            if cambios:
+                faltan.append(f"{p}: cambió el catálogo ({', '.join(cambios)}). {RECALCULAR}")
     if not ap.get("stock"):
         faltan.append("ningún proveedor registrado")
     return not faltan, faltan
@@ -1343,6 +1367,9 @@ def cmd_cotizar(a):
             hq.write_text(txt.rstrip("\n") + "\n" + linea + "\n", encoding="utf-8")
     print(f"Borrador en {out / 'cotizacion.md'}. Antes de aprobar, confirma stock con: {', '.join(grupos)} "
           f"(mensajes en {out / 'confirmar-stock.md'}).")
+    cambios = [x for ls in grupos.values() for x in cambios_catalogo(cantidades(ls), catalogo)]
+    if cambios:
+        print(f"OJO: el borrador usa precios viejos ({', '.join(cambios)}). No envíes los mensajes. {RECALCULAR}.")
 
 
 ENVIADAS_F = RAIZ / "COTIZACIONES_ENVIADAS.csv"
@@ -1381,6 +1408,14 @@ def cmd_enviada(a):
 
 
 def cmd_stock(a):
+    horas = a.vigencia_horas
+    if horas is not None:
+        if not a.si:
+            sys.exit("--vigencia-horas solo va con --si.")
+        if not 1 <= horas <= STOCK_VIGENCIA_MAX:
+            sys.exit(f"--vigencia-horas debe estar entre 1 y {STOCK_VIGENCIA_MAX}.")
+        if horas > STOCK_VIGENCIA_HORAS and not a.nota.strip():
+            sys.exit(f"Para más de {STOCK_VIGENCIA_HORAS} horas anota en --nota dónde el proveedor dio ese plazo por escrito.")
     st = leer_estado()
     ap = st.setdefault("aprobaciones", {}).get(a.codigo)
     if not ap:
@@ -1388,9 +1423,10 @@ def cmd_stock(a):
     stock = ap.setdefault("stock", {})
     if a.proveedor not in stock:
         sys.exit(f"«{a.proveedor}» no es proveedor de esta oferta. Proveedores: {', '.join(stock) or 'ninguno'}")
-    stock[a.proveedor] = {**stock[a.proveedor], "confirmado": bool(a.si), "fecha": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "nota": a.nota or ""}
+    stock[a.proveedor] = {**stock[a.proveedor], "confirmado": bool(a.si), "fecha": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "nota": a.nota or "",
+                          "vigencia_horas": horas or STOCK_VIGENCIA_HORAS}
     guardar_estado(st)
-    ok, faltan = estado_stock(ap)
+    ok, faltan = estado_stock(ap, catalogo=leer_catalogo())
     print(("Stock confirmado" if a.si else "Anotado: SIN stock") + f" con {a.proveedor}. "
           + ("Todos los proveedores confirmaron." if ok else "Falta: " + "; ".join(faltan)))
 
@@ -1402,7 +1438,7 @@ def cmd_aprobar(a):
         sys.exit("Ese código no tiene borrador.")
     if not ap.get("listo_para_enviar"):
         sys.exit("No se puede aprobar: hay costos o flete sin confirmar, ítems sin producto, no cabe en el presupuesto o no hay caja. Revisa el borrador.")
-    ok_stock, faltan = estado_stock(ap)
+    ok_stock, faltan = estado_stock(ap, catalogo=leer_catalogo())
     if not ok_stock:
         sys.exit("No se puede aprobar: falta confirmar stock con el proveedor (" + "; ".join(faltan) + "). "
                  f"Mensajes listos en trabajo/ofertas/{a.codigo}/confirmar-stock.md")
@@ -1440,6 +1476,7 @@ def main():
     g.add_argument("--si", dest="si", action="store_true", help="confirmó stock y precio")
     g.add_argument("--no", dest="si", action="store_false", help="no tiene stock o no confirmó")
     k.add_argument("--nota", default="")
+    k.add_argument("--vigencia-horas", type=int, help=f"horas que el proveedor mantiene stock y precio, si lo dijo por escrito (por defecto {STOCK_VIGENCIA_HORAS})")
     p = sub.add_parser("aprobar"); p.add_argument("codigo")
     e = sub.add_parser("enviada", help="anota una cotización ya enviada"); e.add_argument("codigo"); e.add_argument("precio", help="total con IVA")
     a = ap.parse_args()

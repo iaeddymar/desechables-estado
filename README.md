@@ -39,7 +39,7 @@ Este README es para otra IA o persona que llega sin contexto. Copia del proyecto
 - El presupuesto de Mercado Público viene **con IVA**; los costos del catálogo son **netos**.
 - Un presupuesto redondo que se repite es relleno: mirar lo que ganó antes, no el presupuesto.
 - El material (plástico, papel, madera) lo decide cada compra y sus bases.
-- Antes de cotizar, el proveedor confirma stock y precio por escrito. `sistema.py aprobar` se bloquea si falta o tiene más de 24 horas.
+- Antes de cotizar, el proveedor confirma stock y precio por escrito. `sistema.py aprobar` se bloquea si falta, si venció (24 horas, o el plazo que el proveedor haya dado por escrito) o si cambió el precio en el catálogo.
 
 ## Cómo probarlo
 
